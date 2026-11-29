@@ -299,6 +299,7 @@
   </style>
   <script>try { if (sessionStorage.getItem('ys-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/fx.css?v=3">
+  <link rel="stylesheet" href="css/fx2.css?v=3">
 </head>
 <body>
 
@@ -358,6 +359,57 @@
     </div>
 
     <main>
+      <section class="section fx-stack" id="featured" data-nav="light">
+        <div class="work__head">
+          <div>
+            <p class="label rise">Featured</p>
+            <h2 class="big rise">Four projects, up close.</h2>
+          </div>
+        </div>
+        <div class="fx-stack__list">
+          <article class="fx-sc" style="--i:0;--bg:#171E28;--fg:#fff;--fit:contain">
+            <a class="fx-sc__link" href="sharekit.html" aria-label="Fitness22 — ShareKit">
+              <div class="fx-sc__text">
+                <span class="fx-sc__num">01 / 04</span>
+                <div><h3>Fitness22 — ShareKit</h3><p>Social sharing feature for fitness and running apps. 100 custom stickers designed in collaboration with AI, covering every workout mood and milestone.</p></div>
+                <div class="fx-sc__foot"><span class="fx-sc__tag">UX/UI · Digital</span><span class="fx-sc__go">View project &#8599;</span></div>
+              </div>
+              <div class="fx-sc__media"><video loop muted playsinline webkit-playsinline preload="none" poster="assets/videos/sharekit-poster.webp" data-lazyplay><source src="assets/videos/sharekit-web.mp4" type="video/mp4"></video></div>
+            </a>
+          </article>
+          <article class="fx-sc" style="--i:1;--bg:#6DBDF1;--fg:#2A0A1E;--fit:contain">
+            <a class="fx-sc__link" href="5k-runner.html" aria-label="5K Runner">
+              <div class="fx-sc__text">
+                <span class="fx-sc__num">02 / 04</span>
+                <div><h3>5K Runner</h3><p>Website design for the award-winning running coach app. UX, UI and visual storytelling that helps beginners go from couch to 5K.</p></div>
+                <div class="fx-sc__foot"><span class="fx-sc__tag">UX/UI · Web</span><span class="fx-sc__go">View project &#8599;</span></div>
+              </div>
+              <div class="fx-sc__media"><img src="assets/5k/Cover_5K-s.webp" alt="" loading="lazy"></div>
+            </a>
+          </article>
+          <article class="fx-sc" style="--i:2;--bg:#0a0e1a;--fg:#fff;--fit:contain">
+            <a class="fx-sc__link" href="gymverse.html" aria-label="The Gymverse Method">
+              <div class="fx-sc__text">
+                <span class="fx-sc__num">03 / 04</span>
+                <div><h3>The Gymverse Method</h3><p>Full ebook design for an advanced fitness training program. Structured chapter architecture, bold editorial layout, and a visual identity built around performance.</p></div>
+                <div class="fx-sc__foot"><span class="fx-sc__tag">Ebook · Editorial</span><span class="fx-sc__go">View project &#8599;</span></div>
+              </div>
+              <div class="fx-sc__media"><img src="assets/ebook/Gymverse-s.webp" alt="" loading="lazy"></div>
+            </a>
+          </article>
+          <article class="fx-sc" style="--i:3;--bg:linear-gradient(150deg,#082818,#156638);--fg:#fff;--fit:cover">
+            <a class="fx-sc__link" href="yoyo-hats.html" aria-label="YOYO Hats">
+              <div class="fx-sc__text">
+                <span class="fx-sc__num">04 / 04</span>
+                <div><h3>YOYO Hats</h3><p>Brand identity and signage design for a boutique modern hat label.</p></div>
+                <div class="fx-sc__foot"><span class="fx-sc__tag">Branding · Identity</span><span class="fx-sc__go">View project &#8599;</span></div>
+              </div>
+              <div class="fx-sc__media"><img src="assets/projects/yoyo-hats.webp" alt="" loading="lazy"></div>
+            </a>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="work" data-nav="light">
         <div class="work__head">
           <div>
@@ -1139,5 +1191,6 @@
     })();
   </script>
   <script src="js/fx.js?v=3" defer></script>
+  <script src="js/fx2.js?v=1" defer></script>
 </body>
 </html>
