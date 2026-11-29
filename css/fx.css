@@ -1,0 +1,28 @@
+/* FX layer — desktop-only mouse interactions (custom cursor, card tilt). Counters work everywhere. */
+@media (hover: hover) and (pointer: fine) {
+  html.fx-on, html.fx-on a, html.fx-on button, html.fx-on .card, html.fx-on .strip, html.fx-on .badge, html.fx-on [role="button"] { cursor: none !important; }
+
+  /* ---- cursor ---- */
+  .fxc { position: fixed; left: 0; top: 0; z-index: 9999; width: 0; height: 0; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .25s; }
+  html.fx-on .fxc { opacity: 1; }
+  .fxc.is-out { opacity: 0 !important; }
+  .fxc__dot { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #2A0A1E; box-shadow: 0 0 0 2px #fff; transition: width .35s cubic-bezier(.3, 1.4, .5, 1), height .35s cubic-bezier(.3, 1.4, .5, 1), margin .35s cubic-bezier(.3, 1.4, .5, 1), background .25s, box-shadow .25s; }
+  .fxc__t { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); font: 500 14px/1 var(--sans, system-ui); letter-spacing: .02em; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .2s, transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+  .fxc__h { position: absolute; left: 0; top: 0; width: 20px; height: 20px; margin: -10px 0 0 -10px; fill: var(--fuchsia, #E6007E); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+  .fxc.is-view .fxc__dot { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--fuchsia, #E6007E); box-shadow: 0 0 0 0 #fff; }
+  .fxc.is-drag .fxc__dot { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: #2A0A1E; box-shadow: 0 0 0 2px #fff; }
+  .fxc.is-view .fxc__t, .fxc.is-drag .fxc__t { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .fxc.is-link .fxc__dot { width: 40px; height: 40px; margin: -20px 0 0 -20px; background: #fff; box-shadow: 0 0 0 0 #fff; }
+  .fxc.is-link .fxc__h { opacity: 1; transform: scale(1); animation: fxBeat 1.2s ease-in-out infinite; }
+  .fxc.is-down .fxc__dot { transform: scale(.82); }
+  @keyframes fxBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(.98); } 45% { transform: scale(1.12); } 60% { transform: scale(1); } }
+
+  /* ---- card tilt + glare ---- */
+  .card__media { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: clip-path 1.2s var(--ease), transform .45s var(--ease); will-change: transform; }
+  .card.fx-hot .card__media { transition: clip-path 1.2s var(--ease), transform .12s linear; }
+  .card__media img, .card__media video { transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(var(--sc, 1)); transition: transform .45s var(--ease); }
+  .card.fx-hot .card__media img, .card.fx-hot .card__media video { --sc: 1.06; transition: transform .12s linear; }
+  .card__media::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .24), transparent 55%); opacity: 0; transition: opacity .3s; }
+  .card.fx-hot .card__media::after { opacity: 1; }
+  .card__go { display: none; }   /* the cursor says "View" now */
+}
