@@ -108,16 +108,26 @@
     if (text) label.textContent = text;
     mode = m;
   }
+  function modeFor(t) {
+    if (!t || !t.closest) return [''];
+    if (t.closest('.card__media')) return ['view', 'View'];   /* only over the project artwork */
+    if (t.closest('.card__body')) return [''];
+    if (t.closest('.strip')) return ['drag', 'Drag'];
+    if (t.closest('a, button, [role="button"], .badge')) return ['link'];
+    return [''];
+  }
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     mx = e.clientX; my = e.clientY;
     if (!shown) { shown = true; cx = mx; cy = my; document.documentElement.classList.add('fx-on'); }
     cur.classList.remove('is-out');
-    var t = e.target;
-    if (t.closest('.card')) setMode('view', 'View');
-    else if (t.closest('.strip')) setMode('drag', 'Drag');
-    else if (t.closest('a, button, [role="button"], .badge')) setMode('link');
-    else setMode('');
+    var m = modeFor(e.target); setMode(m[0], m[1]);
+  }, { passive: true });
+  /* when the page scrolls under a still cursor, re-check what it is over, so "View" never gets stuck */
+  var scrQ = false;
+  addEventListener('scroll', function () {
+    if (!shown || scrQ) return; scrQ = true;
+    requestAnimationFrame(function () { scrQ = false; var m = modeFor(document.elementFromPoint(mx, my)); setMode(m[0], m[1]); });
   }, { passive: true });
   document.addEventListener('pointerdown', function () { cur.classList.add('is-down'); });
   document.addEventListener('pointerup', function () { cur.classList.remove('is-down'); });
