@@ -298,7 +298,7 @@
     .rm .hero__cue { opacity: 1; }
   </style>
   <script>try { if (sessionStorage.getItem('ys-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
-  <link rel="stylesheet" href="css/fx.css">
+  <link rel="stylesheet" href="css/fx.css?v=2">
 </head>
 <body>
 
@@ -494,6 +494,27 @@
             </div>
           </a>
 
+        </div>
+      </section>
+
+      <section class="section fx-index" id="index" data-nav="light">
+        <div class="work__head">
+          <div>
+            <p class="label rise">Index</p>
+            <h2 class="big rise">Every project, one list.</h2>
+          </div>
+        </div>
+        <ol class="fx-index__list" id="fxIndex" aria-label="All projects"></ol>
+        <div class="fx-pal" id="fxPal">
+          <p class="label">Palette &mdash; click a swatch to copy</p>
+          <div class="fx-pal__row">
+            <button class="fx-chip" data-hex="#E6007E" style="--c:#E6007E"><i></i><span>Fuchsia</span><em>#E6007E</em></button>
+            <button class="fx-chip" data-hex="#2A0A1E" style="--c:#2A0A1E"><i></i><span>Ink</span><em>#2A0A1E</em></button>
+            <button class="fx-chip" data-hex="#FFF5FA" style="--c:#FFF5FA"><i></i><span>Paper</span><em>#FFF5FA</em></button>
+            <button class="fx-chip" data-hex="#FFD3E9" style="--c:#FFD3E9"><i></i><span>Blush</span><em>#FFD3E9</em></button>
+            <button class="fx-chip" data-hex="#8FE0B8" style="--c:#8FE0B8"><i></i><span>Mint</span><em>#8FE0B8</em></button>
+            <button class="fx-chip" data-hex="#FFD84A" style="--c:#FFD84A"><i></i><span>Butter</span><em>#FFD84A</em></button>
+          </div>
         </div>
       </section>
 
@@ -1138,6 +1159,6 @@
       requestAnimationFrame(frame);
     })();
   </script>
-  <script src="js/fx.js" defer></script>
+  <script src="js/fx.js?v=3" defer></script>
 </body>
 </html>
