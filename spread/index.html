@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name Change — spread animation</title>
+<style>
+  :root { --paper:#efeae1; --ink:#2a0a1e; --fuchsia:#E6007E; }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px}
+  .wrap{width:min(100%,1600px)}
+  #stage{position:relative;width:100%;aspect-ratio:3176/2098;overflow:hidden;background:#fff;box-shadow:0 30px 80px -30px rgba(42,10,30,.45)}
+  #cam{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+  #bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .el{position:absolute;display:block;user-select:none;-webkit-user-drag:none;will-change:transform,opacity;transform-origin:50% 50%}
+  #replay{appearance:none;border:0;background:var(--fuchsia);color:#fff;font:600 13px/1 inherit;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;border-radius:999px;cursor:pointer;opacity:0;transition:opacity .4s}
+  body.done #replay{opacity:1}
+  body.rec #replay{display:none}
+  body.rec{padding:0;gap:0;justify-content:flex-start;background:#fff}
+  body.rec .wrap{width:100%}
+  body.rec #stage{box-shadow:none}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="stage"><div id="cam"><img id="bg" src="img/bg.webp" alt="" draggable="false"></div></div>
+  </div>
+  <button id="replay" type="button">Replay ↻</button>
+  <script>if(/[?&]rec/.test(location.search))document.body.classList.add('rec')</script>
+  <script src="data.js"></script>
+  <script src="spread.js"></script>
+</body>
+</html>
