@@ -66,8 +66,10 @@
     ['byline', 10.10, .60, 'fade', {}],
     ['footer', 10.40, .60, 'fade', {}]
   ];
-  TL.forEach(function (r) { r[1] *= K; r[2] *= K; });
-  TOTAL = 11.1 * K;
+  /* entrances start sooner (KS), but each element keeps its own pace (durations x K) */
+  var KS = .62;
+  TL.forEach(function (r) { r[1] = .4 + (r[1] - .45) * KS; r[2] *= K; });
+  TOTAL = .4 + (11.0 - .45) * KS + .15;
   /* centre of the black circle (spread px) so its outline can be drawn clockwise */
   var CC = [671.5 * 1.5, 631 * 1.5];
 
