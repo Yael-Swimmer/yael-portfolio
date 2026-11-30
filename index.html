@@ -301,6 +301,7 @@
   <script>try { if (sessionStorage.getItem('ys-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/fx.css?v=4">
   <link rel="stylesheet" href="css/fx2.css?v=3">
+  <link rel="stylesheet" href="css/spread.css?v=1">
 </head>
 <body>
 
@@ -426,7 +427,7 @@
             </div>
           </a>
 
-          <a class="card reveal" data-category="editorial" href="#" data-lightbox="assets/nocolor/3.webp" data-title="Focus Page · Makor Rishon" data-desc="A weekly infographic feature published on the closing page of the Diukan supplement. Each week translates the issue's lead topic into a single illustrated visual essay. This week: a deep-dive into global cola culture and its hold on modern consumers.">
+          <a class="card reveal" data-anim="spread" data-category="editorial" href="#" data-lightbox="assets/nocolor/3.webp" data-title="Focus Page · Makor Rishon" data-desc="A weekly infographic feature published on the closing page of the Diukan supplement. Each week translates the issue's lead topic into a single illustrated visual essay. This week: a deep-dive into global cola culture and its hold on modern consumers.">
             <div class="card__media" style="--ar:4020/2723;--bg:#CCD8CC;--fit:contain;--pad:0px"><span class="card__num">06</span>
               <img src="assets/nocolor/3-s.webp" alt="Focus infographic spread — Pepsi-Cola" loading="lazy">
               <span class="card__go">↗</span></div>
@@ -718,8 +719,9 @@
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
     <button class="lb__x" id="lbClose" aria-label="Close">&times;</button>
     <div class="lb__inner">
+      <div class="lb__mock" id="lbMock" hidden></div>
       <img id="lbImg" src="" alt="">
-      <div><h3 id="lbTitle"></h3><p id="lbDesc"></p></div>
+      <div><h3 id="lbTitle"></h3><p id="lbDesc"></p><button class="lb__replay" id="lbReplay" type="button" hidden>Replay &#8635;</button></div>
     </div>
   </div>
 
@@ -864,17 +866,35 @@
 
       /* ---------- lightbox ---------- */
       var lb = document.getElementById('lb');
-      function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+      var lbPlayer = null;
+      function openMock(box, btn) {
+        var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.SpreadMock.preload().then(function () {
+          if (!lb.classList.contains('open')) return;
+          if (!lbPlayer) {
+            lbPlayer = new window.SpreadMock.Mock(box);
+            btn.addEventListener('click', function () { btn.classList.remove('show'); lbPlayer.play(0, function () { btn.classList.add('show'); }); });
+            box.addEventListener('click', function () { if (box.classList.contains('is-done')) btn.click(); });
+          }
+          lbPlayer.fit();
+          if (reduceMo) { lbPlayer.finish(); btn.classList.add('show'); }
+          else lbPlayer.play(300, function () { btn.classList.add('show'); });
+        });
+      }
+      function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); if (lbPlayer) lbPlayer.stop(); }
       cards.forEach(function (c) {
         var src = c.getAttribute('data-lightbox');
         if (!src) return;
         c.addEventListener('click', function (e) {
           e.preventDefault();
-          document.getElementById('lbImg').src = src;
-          document.getElementById('lbImg').alt = c.getAttribute('data-title');
+          var isMock = c.getAttribute('data-anim') === 'spread' && window.SpreadMock;
+          var lbMock = document.getElementById('lbMock'), lbImg = document.getElementById('lbImg'), lbRe = document.getElementById('lbReplay');
+          lbImg.hidden = !!isMock; lbMock.hidden = !isMock; lbRe.hidden = !isMock; lbRe.classList.remove('show');
+          if (!isMock) { lbImg.src = src; lbImg.alt = c.getAttribute('data-title'); }
           document.getElementById('lbTitle').textContent = c.getAttribute('data-title');
           document.getElementById('lbDesc').textContent = c.getAttribute('data-desc');
           lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+          if (isMock) openMock(lbMock, lbRe);
         });
       });
       document.getElementById('lbClose').addEventListener('click', closeLb);
@@ -1142,5 +1162,6 @@
   </script>
   <script src="js/fx.js?v=5" defer></script>
   <script src="js/fx2.js?v=1" defer></script>
+  <script src="js/spread.js?v=1" defer></script>
 </body>
 </html>
