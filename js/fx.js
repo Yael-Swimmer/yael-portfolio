@@ -160,29 +160,7 @@
     });
   });
 
-  /* ---------- 5) HUD (Tel Aviv time, scroll %, cursor X/Y), grid overlay, index hover peek ---------- */
-  var hud = document.createElement('div'); hud.className = 'fx-hud'; hud.setAttribute('aria-hidden', 'true');
-  hud.innerHTML = '<span>Tel Aviv <b class="h-time" style="font-weight:500">--:--:--</b></span><i>/</i><span>Scroll <b class="h-sc" style="font-weight:500">000</b>%</span><i>/</i><span>X <b class="h-x" style="font-weight:500">0000</b> Y <b class="h-y" style="font-weight:500">0000</b></span><button type="button" aria-pressed="false">Grid &middot; G</button>';
-  document.body.appendChild(hud);
-  var hT = hud.querySelector('.h-time'), hS = hud.querySelector('.h-sc'), hX = hud.querySelector('.h-x'), hY = hud.querySelector('.h-y'), gBtn = hud.querySelector('button');
-  var fmt; try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); } catch (e) { fmt = null; }
-  function tick() { hT.textContent = fmt ? fmt.format(new Date()) : '--:--:--'; }
-  tick(); setInterval(tick, 1000);
-  var pmx = 0, pmy = 0, hq = false;
-  document.addEventListener('pointermove', function (e) { pmx = e.clientX; pmy = e.clientY; if (!hq) { hq = true; requestAnimationFrame(function () { hq = false; hX.textContent = String(Math.round(pmx)).padStart(4, '0'); hY.textContent = String(Math.round(pmy)).padStart(4, '0'); }); } }, { passive: true });
-  function scrollPct() { var m = document.documentElement.scrollHeight - innerHeight; hS.textContent = String(Math.round(m > 0 ? clamp(scrollY / m, 0, 1) * 100 : 0)).padStart(3, '0'); }
-  addEventListener('scroll', scrollPct, { passive: true }); scrollPct();
-  var contactEl = document.getElementById('contact');
-  function hudAway() { var off = scrollY < innerHeight * 0.75 || (contactEl && contactEl.getBoundingClientRect().top < innerHeight * 0.6); hud.classList.toggle('away', !!off); }
-  addEventListener('scroll', hudAway, { passive: true }); hudAway();
-
-  var grid = document.createElement('div'); grid.className = 'fx-grid'; grid.setAttribute('aria-hidden', 'true');
-  for (var gi = 0; gi < 12; gi++) grid.appendChild(document.createElement('span'));
-  document.body.appendChild(grid);
-  function toggleGrid() { var on = grid.classList.toggle('on'); gBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-  gBtn.addEventListener('click', toggleGrid);
-  document.addEventListener('keydown', function (e) { if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test((e.target.tagName || ''))) toggleGrid(); });
-
+  /* ---------- 5) index hover peek ---------- */
   var peek = document.createElement('div'); peek.className = 'fx-peek'; peek.setAttribute('aria-hidden', 'true'); peek.innerHTML = '<img alt="">';
   document.body.appendChild(peek);
   var pimg = peek.querySelector('img'), px = 0, py = 0, tx = 0, ty = 0, prevX = 0, rot = 0, peekOn = false;
