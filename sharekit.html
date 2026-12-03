@@ -151,18 +151,23 @@
     }
 
     /* Video */
+    /* the screen recording is cropped to the iPhone's own silhouette, so the whole phone reads as a phone */
     .hero__video-wrap {
       position: relative;
-      width: min(260px, 60vw);
-      border-radius: 20px;
+      width: min(230px, 62vw);
+      aspect-ratio: 392 / 809;
+      border-radius: 15.3% / 7.4%;
       overflow: hidden;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.07);
+      box-shadow: 0 40px 90px rgba(0,0,0,0.55);
     }
     .hero__video-wrap video {
-      width: 100%;
+      position: absolute;
+      width: calc(540 / 392 * 100%);
+      left: calc(-80 / 392 * 100%);
+      top: calc(-21 / 809 * 100%);
       display: block;
       aspect-ratio: 9/16;
-      object-fit: cover;
+      object-fit: fill;
     }
 
     /* Scroll cue */
@@ -349,7 +354,7 @@
         grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
         gap: 0.7rem;
       }
-      .hero__video-wrap { width: min(220px, 70vw); }
+      .hero__video-wrap { width: min(210px, 62vw); }
     }
   </style>
   <link rel="stylesheet" href="css/pink.css?v=10">
