@@ -302,6 +302,8 @@
     .rm .contact__ticker .tk, .rm .badge svg.ring, .rm .badge .eye, .rm .hero__dot, .rm .hero__scroll i, .rm .hero__cue i::after, .rm .hero__cue span { animation: none; }
     .rm .hero__cue { opacity: 1; }
   </style>
+  <script>/* a fresh visit / reload always opens at the top (browsers restore the old scroll spot, e.g. the ShareKit card); back/forward and #links keep theirs */
+try { var nt = performance.getEntriesByType('navigation')[0]; if (history.scrollRestoration && !(nt && nt.type === 'back_forward') && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 400); }); } } catch (e) {}</script>
   <script>try { if (sessionStorage.getItem('ys-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/fx.css?v=4">
   <link rel="stylesheet" href="css/fx2.css?v=3">
