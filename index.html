@@ -303,7 +303,13 @@
     .rm .hero__cue { opacity: 1; }
   </style>
   <script>/* a fresh visit / reload always opens at the top (browsers restore the old scroll spot, e.g. the ShareKit card); back/forward and #links keep theirs */
-try { var nt = performance.getEntriesByType('navigation')[0]; if (history.scrollRestoration && !(nt && nt.type === 'back_forward') && !location.hash) { history.scrollRestoration = 'manual'; window.scrollTo(0, 0); addEventListener('load', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }, 400); }); } } catch (e) {}</script>
+try {
+  if (history.scrollRestoration) history.scrollRestoration = 'manual';
+  var nt = performance.getEntriesByType('navigation')[0], keep = location.hash ? 0 : null;
+  addEventListener('pagehide', function () { try { sessionStorage.setItem('ys-home-y', String(window.scrollY)); } catch (e) {} });
+  if (nt && nt.type === 'back_forward') { keep = parseFloat(sessionStorage.getItem('ys-home-y')) || 0; var goY = function () { window.scrollTo(0, keep); }; goY(); addEventListener('DOMContentLoaded', goY); addEventListener('load', goY); }
+  else if (!location.hash) window.scrollTo(0, 0);
+} catch (e) {}</script>
   <script>try { if (sessionStorage.getItem('ys-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-intro'); } catch (e) {}</script>
   <link rel="stylesheet" href="css/fx.css?v=4">
   <link rel="stylesheet" href="css/fx2.css?v=3">
