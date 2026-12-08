@@ -154,11 +154,11 @@
     .about__photo { width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--fuchsia-deep); box-shadow: 0 0 0 8px rgba(255,255,255,.18); will-change: transform; }
     .about__photo { position: relative; cursor: pointer; }
     .about__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-    .about__photo .ph--color, .about__photo .ph--wink { opacity: 0; transition: opacity .5s ease; }
-    .about__photo.is-color .ph--color { opacity: 1; }
-    .about__photo .ph--wink { transition-duration: .1s; }
-    .about__photo.is-wink .ph--wink { opacity: 1; }
-    @media (prefers-reduced-motion: reduce) { .about__photo .ph--color, .about__photo .ph--wink { transition: none; } }
+    /* colour fills in as a circle growing from where the cursor entered (and drains back out where it left) */
+    .about__photo .ph--color { clip-path: circle(0% at var(--cx, 50%) var(--cy, 50%)); transition: clip-path 1s cubic-bezier(.45, .05, .25, 1); }
+    .about__photo.is-color .ph--color { clip-path: circle(100% at var(--cx, 50%) var(--cy, 50%)); }
+    .about__photo .ph { transform: scale(var(--s, 1)); will-change: transform; }
+    @media (prefers-reduced-motion: reduce) { .about__photo .ph--color { transition: none; } }
     .about__quick { margin-top: 24px; display: grid; gap: 14px; }
     .about__quick small { display: block; font-size: 13px; opacity: .75; }
     .about__quick a, .about__quick span.v { font-size: 20px; letter-spacing: -0.02em; }
@@ -941,16 +941,28 @@ try {
       var scrubs = $('.scrub').map(function (el) { return { el: el, words: $('.w', el) }; });
       var photo = document.getElementById('aboutPhoto');
 
-      /* About photo: black & white → colour on hover (tap on touch) */
+      /* About photo: black & white → colour fills in from the cursor, and the photo "breathes" while hovered (tap on touch) */
       if (photo) (function () {
-        var WINK = false, tW1, tW2, tOff;
-        function on() { clearTimeout(tOff); photo.classList.add('is-color'); if (WINK) { clearTimeout(tW1); clearTimeout(tW2); tW1 = setTimeout(function () { photo.classList.add('is-wink'); tW2 = setTimeout(function () { photo.classList.remove('is-wink'); }, 520); }, 520); } }
-        function off() { clearTimeout(tW1); clearTimeout(tW2); photo.classList.remove('is-color', 'is-wink'); }
-        photo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
-        photo.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
-        photo.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; photo.classList.contains('is-color') ? off() : on(); });
+        var active = false, sc = 1, t0 = 0, raf = 0, tOff, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function origin(e) {
+          var r = photo.getBoundingClientRect();
+          photo.style.setProperty('--cx', e ? ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%' : '50%');
+          photo.style.setProperty('--cy', e ? ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%' : '50%');
+        }
+        function loop(now) {
+          var target = 1;
+          if (active && !still) target = 1 + 0.045 * (1 - Math.cos((now - t0) / 3400 * Math.PI * 2)) / 2 + 0.012;
+          sc += (target - sc) * 0.07;
+          photo.style.setProperty('--s', sc.toFixed(4));
+          if (active || Math.abs(sc - 1) > 0.0004) raf = requestAnimationFrame(loop); else { raf = 0; photo.style.setProperty('--s', 1); }
+        }
+        function on(e) { clearTimeout(tOff); origin(e); active = true; t0 = performance.now(); photo.classList.add('is-color'); if (!raf) raf = requestAnimationFrame(loop); }
+        function off(e) { origin(e); active = false; photo.classList.remove('is-color'); if (!raf) raf = requestAnimationFrame(loop); }
+        photo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(e); });
+        photo.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(e); });
+        photo.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; photo.classList.contains('is-color') ? off(e) : on(e); });
         if (window.matchMedia && matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-          var seen = false, io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; setTimeout(on, 500); tOff = setTimeout(off, 3600); io.disconnect(); } }, { threshold: 0.7 });
+          var seen = false, io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; setTimeout(function () { on(null); }, 500); tOff = setTimeout(function () { off(null); }, 4200); io.disconnect(); } }, { threshold: 0.7 });
           io.observe(photo);
         }
       })();
