@@ -152,7 +152,13 @@
     .about__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 80px); align-items: start; }
     .about__photo-col { position: sticky; top: 90px; }
     .about__photo { width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--fuchsia-deep); box-shadow: 0 0 0 8px rgba(255,255,255,.18); will-change: transform; }
-    .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+    .about__photo { position: relative; cursor: pointer; }
+    .about__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    .about__photo .ph--color, .about__photo .ph--wink { opacity: 0; transition: opacity .5s ease; }
+    .about__photo.is-color .ph--color { opacity: 1; }
+    .about__photo .ph--wink { transition-duration: .1s; }
+    .about__photo.is-wink .ph--wink { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .about__photo .ph--color, .about__photo .ph--wink { transition: none; } }
     .about__quick { margin-top: 24px; display: grid; gap: 14px; }
     .about__quick small { display: block; font-size: 13px; opacity: .75; }
     .about__quick a, .about__quick span.v { font-size: 20px; letter-spacing: -0.02em; }
@@ -597,7 +603,7 @@ try {
 
         <div class="about__grid">
           <div class="about__photo-col">
-            <div class="about__photo" id="aboutPhoto"><img src="assets/images/yael-s.webp" alt="Yael Swimmer" loading="lazy"></div>
+            <div class="about__photo" id="aboutPhoto"><img class="ph ph--bw" src="assets/images/yael-bw.webp?v=1" alt="Yael Swimmer" loading="lazy"><img class="ph ph--color" src="assets/images/yael-color.webp?v=1" alt="" aria-hidden="true" loading="lazy"></div>
             <div class="about__quick reveal">
               <div><small>Email</small><a href="mailto:yaelyaels@gmail.com">yaelyaels@gmail.com</a></div>
               <div><small>Phone</small><a href="tel:+972525557663">052-555-7663</a></div>
@@ -932,6 +938,20 @@ try {
       var heroWords = $('.scrub-hero .w');
       var scrubs = $('.scrub').map(function (el) { return { el: el, words: $('.w', el) }; });
       var photo = document.getElementById('aboutPhoto');
+
+      /* About photo: black & white → colour on hover (tap on touch) */
+      if (photo) (function () {
+        var WINK = false, tW1, tW2, tOff;
+        function on() { clearTimeout(tOff); photo.classList.add('is-color'); if (WINK) { clearTimeout(tW1); clearTimeout(tW2); tW1 = setTimeout(function () { photo.classList.add('is-wink'); tW2 = setTimeout(function () { photo.classList.remove('is-wink'); }, 520); }, 520); } }
+        function off() { clearTimeout(tW1); clearTimeout(tW2); photo.classList.remove('is-color', 'is-wink'); }
+        photo.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
+        photo.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') off(); });
+        photo.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; photo.classList.contains('is-color') ? off() : on(); });
+        if (window.matchMedia && matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+          var seen = false, io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; setTimeout(on, 500); tOff = setTimeout(off, 3600); io.disconnect(); } }, { threshold: 0.7 });
+          io.observe(photo);
+        }
+      })();
       var illuSec = document.getElementById('illustrations');
       var illuTrack = document.getElementById('illuTrack');
       var illuStrip = document.getElementById('illuStrip');
