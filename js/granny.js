@@ -10,10 +10,8 @@
   var PARENT = { skirt: 'root', footL: 'root', footR: 'root', blouse: 'root', handL: 'blouse', handR: 'blouse', head: 'blouse', scarf: 'blouse', glasses: 'head', hoop_back: 'hoop', hoop_front: 'hoop' };
   function pv(x, y) { return [x - OX, y - OY]; }
   var PIV = { skirt: pv(1565, 690), footL: pv(1395, 990), footR: pv(1667, 985), blouse: pv(1565, 690), handL: pv(1365, 478), handR: pv(1775, 400), head: pv(1520, 500), scarf: pv(1550, 520), glasses: pv(1500, 378), hoop: pv(1560, 745) };
-  var T0 = -0.25;
-  var ENTER = { skirt: .40, footL: .62, footR: .76, blouse: 1.0, handL: 1.3, handR: 1.42, head: 1.75, scarf: 2.0, glasses: 2.95 };
-  Object.keys(ENTER).forEach(function (k) { ENTER[k] += T0; });
-  var HOOP_T0 = 3.55 + T0, SPIN_T0 = 4.35 + T0, A = 72, PERIOD = .78;
+    var ENTER = { skirt: .15, footL: .27, footR: .35, blouse: .50, handL: .65, handR: .72, head: .90, scarf: 1.0, glasses: 1.45 };
+  var HOOP_T0 = 2.1, SPIN_T0 = 2.9, A = 72, PERIOD = .78;
   var FALL = [-900, -620, -380, -190, -60, 22, -8, 10, 0], FALLROT = [-12, 9, -7, 5, -4, 3, -2, 1, 0];
   var SEQ = [[.5, -9, -70], [1.14, 5, 10], [.95, -3, -4], [1.03, 1, 2], [1, 0, 0]];
   var SEQG = [[1.9, -14, -60], [.8, 9, 20], [1.25, -6, -8], [.95, 4, 4], [1.05, -2, 0], [1, 0, 0]];

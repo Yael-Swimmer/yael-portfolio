@@ -47,14 +47,15 @@
     }
     function frame(now) {
       if (!running) return;
-      t += Math.min(.1, (now - prev) / 1000); prev = now; paint(t);
+      t += Math.min(.1, (now - prev) / 1000); prev = now;
+      try { paint(t); } catch (e) { running = false; return; }
       raf = requestAnimationFrame(frame);
     }
     this.load = function () {
       if (imgs) return Promise.resolve();
       var out = {}, left = NAMES.length;
       return new Promise(function (res) {
-        NAMES.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=5'; });
+        NAMES.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { var ok = NAMES.every(function (k) { return out[k].naturalWidth > 0; }); if (ok) { imgs = out; res(); } } }; im.src = DIR + n + '.webp?v=5'; });
       });
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
