@@ -8,7 +8,7 @@
   var META = {"asm":[989,537,612,920],"marks":[901,654,972,787],"z_top":[1063,1024,35,35],"z_mid":[1093,1048,32,34],"z_small":[1072,1088,32,31]};
   var NAMES = ['page', 'marks', 'asm', 'z_small', 'z_mid', 'z_top'];
   var PIVOT = [1586, 541];                      /* where the rope leaves the top of the page */
-  var SWAY = 3.1, PERIOD = 3.4;                 /* degrees, seconds */
+  var SWAY = 5, PERIOD = 3;                 /* degrees, seconds */
   var Z = { z_small: [.6, 1.7], z_mid: [2.4, 1.7], z_top: [4.2, 1.7] }, ZCYCLE = 9.6, ZFADE = [7.6, 8.4];
   var PI = Math.PI;
   function ease(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return 1 - Math.pow(1 - x, 3); }
@@ -41,7 +41,7 @@
       var c = tt % ZCYCLE, fade = 1 - clamp((c - ZFADE[0]) / (ZFADE[1] - ZFADE[0])), i = 0;
       ['z_small', 'z_mid', 'z_top'].forEach(function (n) {
         var z = Z[n], p = ease((c - z[0]) / z[1]), a = p * fade;
-        if (a > .003) layer(n, a, .5 + .5 * p, -5 * Math.sin(2 * PI * (tt + i * 1.1) / 3.4) + (1 - p) * 26, th * .6);
+        if (a > .003) layer(n, a, 1.6 * (.4 + .6 * p), -9 * Math.sin(2 * PI * (tt + i * 1.1) / 3.4) + (1 - p) * 55, th * .6);
         i++;
       });
     }
@@ -54,7 +54,7 @@
       if (imgs) return Promise.resolve();
       var out = {}, left = NAMES.length;
       return new Promise(function (res) {
-        NAMES.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=4'; });
+        NAMES.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=5'; });
       });
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
