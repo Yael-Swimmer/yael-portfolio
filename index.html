@@ -321,7 +321,7 @@ try {
   <link rel="stylesheet" href="css/fx2.css?v=3">
   <link rel="stylesheet" href="css/spread.css?v=1">
   <link rel="stylesheet" href="css/granny.css?v=1">
-  <link rel="stylesheet" href="css/rhino.css?v=2">
+  <link rel="stylesheet" href="css/rhino.css?v=5">
   <link rel="preload" as="image" href="assets/images/yael-bw.webp?v=2" type="image/webp">
   <link rel="preload" as="image" href="assets/images/yael-color.webp?v=2" type="image/webp">
 </head>
@@ -521,7 +521,7 @@ try {
 
           <a class="card reveal" data-anim="rhino" data-category="editorial" href="#" data-lightbox="assets/rhino/mockup.webp" data-title="Sleeping Rhino · Focus Page" data-desc="Illustration for a Focus infographic spread in Makor Rishon: a rhino fast asleep, carried upside-down by its feet. Hand-drawn, then built into a spread with its own small sections around it.">
             <div class="card__media" style="--ar:1810/1480;--bg:#D2AEB2;--fit:cover;--pad:0px"><span class="card__num">13</span>
-              <img src="assets/rhino/card.webp" alt="Focus infographic spread with a sleeping rhino hanging upside-down" loading="lazy">
+              <div class="rh-stage"><img class="rh-base" src="assets/rhino/page.webp?v=8" alt="Focus infographic spread with a sleeping rhino hanging upside-down" style="left:-18.232%;top:-27.027%;width:130.939%;height:154.662%"><div class="rh-page" style="left:10.829%;top:9.527%;width:81.713%;height:81.284%"><div class="rh-sw"><img class="rh-marks" src="assets/rhino/marks.webp?v=8" alt="" style="left:25.355%;top:9.393%;width:65.720%;height:65.420%"><img class="rh-asm" src="assets/rhino/asm.webp?v=8" alt="" style="left:31.305%;top:-0.333%;width:41.379%;height:76.475%"></div><div class="rh-sw rh-sw--z"><img class="rh-z rh-z1" src="assets/rhino/z_small.webp?v=8" alt="" style="left:36.917%;top:45.470%;width:2.164%;height:2.577%"><img class="rh-z rh-z2" src="assets/rhino/z_mid.webp?v=8" alt="" style="left:38.337%;top:42.145%;width:2.164%;height:2.826%"><img class="rh-z rh-z3" src="assets/rhino/z_top.webp?v=8" alt="" style="left:36.308%;top:40.150%;width:2.366%;height:2.909%"></div></div></div>
               <span class="card__go">↗</span></div>
             <div class="card__body">
               <div class="card__row"><h3 class="card__title">Sleeping Rhino</h3><span class="card__tag">Editorial · Illustration</span></div>
@@ -899,7 +899,7 @@ try {
 
       /* ---------- lightbox ---------- */
       var lb = document.getElementById('lb');
-      var lbPlayer = null, rhPlayer = null, reduceMoLb = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var lbPlayer = null;
       function openMock(box, btn) {
         var reduceMo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.SpreadMock.preload().then(function () {
@@ -914,26 +914,22 @@ try {
           else lbPlayer.play(300, function () { btn.classList.add('show'); });
         });
       }
-      function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); if (lbPlayer) lbPlayer.stop(); if (rhPlayer) rhPlayer.pause(); }
+      function closeLb() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); if (lbPlayer) lbPlayer.stop(); document.getElementById('lbRh').innerHTML = ''; }
       cards.forEach(function (c) {
         var src = c.getAttribute('data-lightbox');
         if (!src) return;
         c.addEventListener('click', function (e) {
           e.preventDefault();
           var isMock = c.getAttribute('data-anim') === 'spread' && window.SpreadMock;
-          var isRh = c.getAttribute('data-anim') === 'rhino' && window.RhinoAnim && !reduceMoLb;
+          var isRh = c.getAttribute('data-anim') === 'rhino';
           var lbMock = document.getElementById('lbMock'), lbImg = document.getElementById('lbImg'), lbRe = document.getElementById('lbReplay'), lbRh = document.getElementById('lbRh');
           lbImg.hidden = !!(isMock || isRh); lbMock.hidden = !isMock; lbRh.hidden = !isRh; lbRe.hidden = !isMock; lbRe.classList.remove('show');
           if (!isMock && !isRh) { lbImg.src = src; lbImg.alt = c.getAttribute('data-title'); }
-          if (rhPlayer) rhPlayer.pause();
           document.getElementById('lbTitle').textContent = c.getAttribute('data-title');
           document.getElementById('lbDesc').textContent = c.getAttribute('data-desc');
           lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
           if (isMock) openMock(lbMock, lbRe);
-          if (isRh) {
-            if (!rhPlayer) rhPlayer = new window.RhinoAnim.Player(lbRh);
-            rhPlayer.load().then(function () { if (lb.classList.contains('open')) { rhPlayer.restart(); rhPlayer.start(); } });
-          }
+          if (isRh) lbRh.innerHTML = c.querySelector('.rh-stage').outerHTML;   /* fresh copy = the animation starts from the beginning */
         });
       });
       document.getElementById('lbClose').addEventListener('click', closeLb);
@@ -1229,6 +1225,6 @@ try {
   <script src="js/fx2.js?v=1" defer></script>
   <script src="js/spread.js?v=2" defer></script>
   <script src="js/granny.js?v=6" defer></script>
-  <script src="js/rhino.js?v=7" defer></script>
+  <script src="js/rhino.js?v=8" defer></script>
 </body>
 </html>
