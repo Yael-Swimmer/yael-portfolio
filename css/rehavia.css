@@ -28,10 +28,8 @@
 .lb__inner.lb--reh { grid-template-columns: 1fr; width: min(100%, 880px, calc(62vh * var(--lbr, 1.46))); max-width: none; gap: 22px; }
 .lb__rh .reh-crop { position: absolute; }
 
-/* the sails get their own shadow (the photographed one is gone): a dark copy of the sails that turns with them and trembles a little, stop-motion style */
+/* the sails get their own shadow (the photographed one is gone): a dark copy of the sails that turns with them and then stays still */
 .reh-stage .shd { filter: brightness(0) blur(1.6px); opacity: .27; }
-.reh-stage.play .shd { animation: reh-shd .5s step-end infinite; animation-delay: calc(var(--d, 0s) + 1s); }
-@keyframes reh-shd { 0% { transform: translate(0, 0) scale(1); } 20% { transform: translate(2px, -1px) scale(1.012); } 40% { transform: translate(-2px, 1px) scale(.992); } 60% { transform: translate(1px, 2px) scale(1.01); } 80% { transform: translate(-1px, -2px) scale(1); } }
 
 /* the hover effect of the cards (tilt + inner zoom/parallax on every <img>) must not pull the layers apart: the images stay put, so nothing gets cut or shifted */
 .card__media .reh-stage img:not(.shd), .card.fx-hot .card__media .reh-stage img:not(.shd), .card__media .rh-stage img, .card.fx-hot .card__media .rh-stage img { transform: none !important; transition: none !important; }
