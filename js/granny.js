@@ -49,11 +49,11 @@
       if (name === 'skirt') { tx += -A * .30 * kk * Math.cos(ph + .5); rt += 1.6 * kk * Math.sin(ph); }
       if (name === 'blouse') { tx += -A * .13 * kk * Math.cos(ph + .9); rt += 1.2 * kk * Math.sin(ph + 1); }
       if (name === 'head') { rt += 2.6 * Math.sin(2 * PI * 1.25 * t); ty += 2.5 * Math.sin(2 * PI * 2.5 * t); }
-      if (name === 'footL') rt += 3 * Math.sin(2 * PI * 1.3 * t);
-      if (name === 'footR') rt += 3 * Math.sin(2 * PI * 1.3 * t + PI);
+      if (name === 'footL') rt += .7 * Math.sin(2 * PI * 1.3 * t);
+      if (name === 'footR') rt += .7 * Math.sin(2 * PI * 1.3 * t + PI);
     }
     if ((name === 'handL' || name === 'handR') && t >= ENTER[name] + .4) {
-      rt += (t < SPIN_T0 ? 6 : 12) * Math.sin(2 * PI * 1.7 * t + (name === 'handL' ? 0 : PI));
+      rt += (t < SPIN_T0 ? 1.2 : 2.2) * Math.sin(2 * PI * 1.7 * t + (name === 'handL' ? 0 : PI));
     }
     if (name === 'glasses' && t >= ENTER.glasses + .6) rt += .8 * Math.sin(2 * PI * 5 * t);
     return { tx: tx + jx, ty: ty + jy, rot: rt + jr, sc: sc, sy: sy, vis: vis };
