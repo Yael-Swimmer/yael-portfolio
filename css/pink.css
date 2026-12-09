@@ -206,3 +206,4 @@ body[class^="pg-"] .container { padding-left: clamp(16px, 4vw, 32px); padding-ri
 .pg-gymverse .phero .hero__title em { font-weight: 300; }
 .pg-posts .phero .hero__title { font-weight: 500; line-height: 1; }
 .pg-posts .phero .hero__title em { font-weight: 500; }
+.pg-posts .posts__heading h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
