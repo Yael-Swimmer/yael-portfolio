@@ -5,21 +5,24 @@
 .rh-stage img, .lb__inner .lb__rh img { position: absolute; display: block; max-width: none; max-height: none; border-radius: 0; object-fit: fill; }
 .rh-base { object-fit: fill; }
 .rh-page { position: absolute; overflow: hidden; }
-.rh-sw { position: absolute; inset: 0; transform-origin: 71.670% 0; animation: rh-sway 3s ease-in-out infinite; }
+.rh-sw { position: absolute; inset: 0; transform-origin: 71.670% 0; will-change: transform; backface-visibility: hidden; animation: rh-sway 1.6s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
 .rh-sw--z { animation-name: rh-sway-z; }
-.rh-marks { animation: rh-marks 3s ease-in-out infinite; }
+.rh-marks { animation: rh-marks 1.6s cubic-bezier(.37, 0, .63, 1) infinite alternate; }
 .rh-z { opacity: 0; }
-.rh-z1 { animation: rh-z1 9.6s ease-out infinite; }
-.rh-z2 { animation: rh-z2 9.6s ease-out infinite; }
-.rh-z3 { animation: rh-z3 9.6s ease-out infinite; }
-@keyframes rh-sway { 0%, 50%, 100% { transform: rotate(0deg); } 25% { transform: rotate(5deg); } 75% { transform: rotate(-5deg); } }
-@keyframes rh-sway-z { 0%, 50%, 100% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
-@keyframes rh-marks { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: 0; } }
-@keyframes rh-z1 { 0%, 6.25% { opacity: 0; transform: translateY(150%) scale(.64); } 23.96% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(0) scale(1.6); } 87.5%, 100% { opacity: 0; transform: translateY(0) scale(1.6); } }
-@keyframes rh-z2 { 0%, 25.00% { opacity: 0; transform: translateY(150%) scale(.64); } 42.71% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(0) scale(1.6); } 87.5%, 100% { opacity: 0; transform: translateY(0) scale(1.6); } }
-@keyframes rh-z3 { 0%, 43.75% { opacity: 0; transform: translateY(150%) scale(.64); } 61.46% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(0) scale(1.6); } 87.5%, 100% { opacity: 0; transform: translateY(0) scale(1.6); } }
+.rh-z1 { animation: rh-z1 9.6s cubic-bezier(.33, 0, .4, 1) infinite; }
+.rh-z2 { animation: rh-z2 9.6s cubic-bezier(.33, 0, .4, 1) infinite; }
+.rh-z3 { animation: rh-z3 9.6s cubic-bezier(.33, 0, .4, 1) infinite; }
+@keyframes rh-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes rh-sway-z { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes rh-marks { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes rh-z1 { 0%, 6.25% { opacity: 0; transform: translateY(150%) scale(.64); } 23.96% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(-70%) scale(1.75); } 87.5%, 100% { opacity: 0; transform: translateY(-120%) scale(1.8); } }
+@keyframes rh-z2 { 0%, 25.00% { opacity: 0; transform: translateY(150%) scale(.64); } 42.71% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(-70%) scale(1.75); } 87.5%, 100% { opacity: 0; transform: translateY(-120%) scale(1.8); } }
+@keyframes rh-z3 { 0%, 43.75% { opacity: 0; transform: translateY(150%) scale(.64); } 61.46% { opacity: 1; transform: translateY(0) scale(1.6); } 79.17% { opacity: 1; transform: translateY(-70%) scale(1.75); } 87.5%, 100% { opacity: 0; transform: translateY(-120%) scale(1.8); } }
 .rh-stage.paused *, .rh-stage.paused { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .rh-stage *, .rh-stage { animation: none !important; }
   .rh-z { opacity: 1; transform: scale(1.2); }
 }
+
+/* lightbox: the stage never gets taller than the screen; the whole overlay scrolls if the text is long */
+.lb__rh { width: min(100%, calc(78vh * 1810 / 1480)); justify-self: center; margin: 0 auto; }

@@ -234,13 +234,13 @@
 
 
     /* LIGHTBOX */
-    .lb { position: fixed; inset: 0; z-index: 100; background: rgba(42,10,30,.92); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .lb { position: fixed; inset: 0; z-index: 100; background: rgba(42,10,30,.92); display: none; align-items: flex-start; justify-content: center; padding: 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .lb.open { display: flex; }
-    .lb__inner { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; max-width: 1200px; width: 100%; max-height: 90vh; align-items: center; color: #fff; }
+    .lb__inner { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; max-width: 1200px; width: 100%; margin: auto; align-items: center; color: #fff; }
     .lb__inner img { max-height: 88vh; width: 100%; object-fit: contain; border-radius: 12px; }
     .lb__inner h3 { font-size: 2rem; font-weight: 400; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 12px; }
     .lb__inner p { line-height: 1.55; opacity: .85; }
-    .lb__x { position: absolute; top: 14px; right: 20px; font-size: 40px; color: #fff; line-height: 1; }
+    .lb__x { position: fixed; z-index: 2; top: 14px; right: 20px; font-size: 40px; color: #fff; line-height: 1; }
 
     /* generic reveal */
     .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -255,7 +255,7 @@
       .about__photo-col { position: static; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .exp__row { grid-template-columns: 1fr; gap: 8px; }
-      .lb__inner { grid-template-columns: 1fr; overflow-y: auto; }
+      .lb__inner { grid-template-columns: 1fr; }
       .badge { width: 76px; height: 76px; right: 14px; bottom: 14px; }
       .badge .face { width: 30px; height: 30px; }
       .contact__nav { text-align: left; }
@@ -321,7 +321,7 @@ try {
   <link rel="stylesheet" href="css/fx2.css?v=3">
   <link rel="stylesheet" href="css/spread.css?v=1">
   <link rel="stylesheet" href="css/granny.css?v=1">
-  <link rel="stylesheet" href="css/rhino.css?v=6">
+  <link rel="stylesheet" href="css/rhino.css?v=7">
   <link rel="preload" as="image" href="assets/images/yael-bw.webp?v=2" type="image/webp">
   <link rel="preload" as="image" href="assets/images/yael-color.webp?v=2" type="image/webp">
 </head>
@@ -409,13 +409,13 @@ try {
             </div>
           </a>
 
-          <a class="card reveal" data-anim="rhino" data-category="editorial" href="#" data-lightbox="assets/nocolor/1.webp" data-title="Focus Section · Makor Rishon" data-desc="Weekly infographic spread from the Focus section of Diukan magazine. A regular column that translates each issue's lead story into a single, richly illustrated visual essay.">
+          <a class="card reveal" data-anim="rhino" data-category="editorial" href="#" data-lightbox="assets/nocolor/1.webp" data-title="Don't Wake the Rhino · Focus Section" data-desc="Focus is the weekly infographic column in Diukan, the magazine of Makor Rishon: every week it takes one story and turns it into a single, illustrated visual essay. This spread is about the scientists who won an Ig Nobel Prize for hanging rhinos upside down in the air, and the question everyone asked: what on earth were they trying to test? A hand-drawn rhino sleeps at the centre while five short explainers around it break the story down: Biology, Peace, Ecology, Physics &amp; Kinetics and Transport.">
             <div class="card__media" style="--ar:1810/1480;--bg:#D2AEB2;--fit:cover;--pad:0px"><span class="card__num">02</span>
               <div class="rh-stage"><img class="rh-base" src="assets/rhino/page.webp?v=8" alt="Focus infographic spread with a sleeping rhino hanging upside-down" style="left:-18.232%;top:-27.027%;width:130.939%;height:154.662%"><div class="rh-page" style="left:10.829%;top:9.527%;width:81.713%;height:81.284%"><div class="rh-sw"><img class="rh-marks" src="assets/rhino/marks.webp?v=8" alt="" style="left:25.355%;top:9.393%;width:65.720%;height:65.420%"><img class="rh-asm" src="assets/rhino/asm.webp?v=8" alt="" style="left:31.305%;top:-0.333%;width:41.379%;height:76.475%"></div><div class="rh-sw rh-sw--z"><img class="rh-z rh-z1" src="assets/rhino/z_small.webp?v=8" alt="" style="left:36.917%;top:45.470%;width:2.164%;height:2.577%"><img class="rh-z rh-z2" src="assets/rhino/z_mid.webp?v=8" alt="" style="left:38.337%;top:42.145%;width:2.164%;height:2.826%"><img class="rh-z rh-z3" src="assets/rhino/z_top.webp?v=8" alt="" style="left:36.308%;top:40.150%;width:2.366%;height:2.909%"></div></div></div>
               <span class="card__go">↗</span></div>
             <div class="card__body">
-              <div class="card__row"><h3 class="card__title">Focus Section</h3><span class="card__tag">Editorial · Print</span></div>
-              <p class="card__desc">Full editorial spread and infographic design, published in Makor Rishon.</p>
+              <div class="card__row"><h3 class="card__title">Don't Wake the Rhino</h3><span class="card__tag">Editorial · Infographic</span></div>
+              <p class="card__desc">A Focus infographic about the scientists who hung rhinos upside down, and won an Ig Nobel for it. Published in Makor Rishon.</p>
             </div>
           </a>
 
