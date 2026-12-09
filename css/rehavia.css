@@ -3,7 +3,7 @@
 .card__media .reh-stage, .lb__rh .reh-stage { position: absolute; inset: 0; }
 .reh-stage img { position: absolute; display: block; max-width: none; max-height: none; border-radius: 0; object-fit: fill; user-select: none; -webkit-user-drag: none; }
 .reh-stage .reh-plate { inset: 0; width: 100%; height: 100%; }
-.reh-stage .rp, .reh-stage .rb { position: absolute; inset: 0; pointer-events: none; }
+.reh-stage .rp, .reh-stage .rb, .reh-stage .reh-clip { position: absolute; inset: 0; pointer-events: none; }
 .reh-stage.armed .rp { opacity: 0; }
 .reh-stage.play .rp { animation-duration: .8s; animation-delay: var(--d, 0s); animation-fill-mode: both; animation-timing-function: step-end; }
 .reh-stage.play .rp--rise { animation-name: reh-rise; }
@@ -22,3 +22,8 @@
 @keyframes reh-wipe { 0% { opacity: 1; clip-path: inset(0 0 0 100%); } 12% { clip-path: inset(0 0 0 86%); } 24% { clip-path: inset(0 0 0 70%); } 36% { clip-path: inset(0 0 0 55%); } 48% { clip-path: inset(0 0 0 40%); } 60% { clip-path: inset(0 0 0 26%); } 72% { clip-path: inset(0 0 0 13%); } 84% { clip-path: inset(0 0 0 4%); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes reh-boil { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(.07%, -.04%) rotate(.12deg); } 50% { transform: translate(-.05%, .05%) rotate(-.1deg); } 75% { transform: translate(.03%, .06%) rotate(.08deg); } }
 @media (prefers-reduced-motion: reduce) { .reh-stage .rp, .reh-stage .rb { animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; } }
+
+/* lightbox: the cover is cropped to the sheet plus an even margin, so it sits exactly in the middle (both ways);
+   the picture and the text share the same width, which follows the screen. */
+.lb__inner.lb--reh { grid-template-columns: 1fr; width: min(100%, 580px, calc(66vh * var(--lbr, .786))); max-width: none; gap: 22px; }
+.lb__rh .reh-crop { position: absolute; }
