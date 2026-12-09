@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   var DIR = 'assets/granny/', CW = 1138, CH = 1054, OX = 813, OY = 192;
-  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191],"sh_hoop":[460,448,609,284],"sh_skirt":[507,479,557,404],"sh_blouse":[514,197,480,294],"sh_handL":[463,65,123,256],"sh_handR":[918,104,101,136],"sh_head":[626,71,207,251],"sh_footL":[415,782,290,101],"sh_footR":[728,771,341,112],"sh_hoopskirt":[561,486,365,311]};
-  var SHAD = ['sh_hoop', 'sh_skirt', 'sh_blouse', 'sh_handL', 'sh_handR', 'sh_head', 'sh_footL', 'sh_footR'];
-  var SHOF = { sh_hoop: 'hoop_front', sh_skirt: 'skirt', sh_blouse: 'blouse', sh_handL: 'handL', sh_handR: 'handR', sh_head: 'head', sh_footL: 'footL', sh_footR: 'footR', sh_hoopskirt: 'hoop_front' };
-  var ORDER = SHAD.concat(['hoop_back', 'skirt', 'sh_hoopskirt', 'footL', 'footR', 'blouse', 'handL', 'handR', 'head', 'scarf', 'glasses', 'hoop_front']);
+  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191],"sh_skirt":[507,479,557,404],"sh_blouse":[514,197,480,294],"sh_handL":[463,65,123,256],"sh_handR":[918,104,101,136],"sh_head":[626,71,207,251],"sh_footL":[415,782,290,101],"sh_footR":[728,771,341,112]};
+  var SHAD = ['sh_skirt', 'sh_blouse', 'sh_handL', 'sh_handR', 'sh_head', 'sh_footL', 'sh_footR'];
+  var SHOF = { sh_skirt: 'skirt', sh_blouse: 'blouse', sh_handL: 'handL', sh_handR: 'handR', sh_head: 'head', sh_footL: 'footL', sh_footR: 'footR' };
+  var ORDER = SHAD.concat(['hoop_back', 'skirt', 'footL', 'footR', 'blouse', 'handL', 'handR', 'head', 'scarf', 'glasses', 'hoop_front']);
   var PARENT = { skirt: 'root', footL: 'root', footR: 'root', blouse: 'root', handL: 'blouse', handR: 'blouse', head: 'blouse', scarf: 'blouse', glasses: 'head', hoop_back: 'hoop', hoop_front: 'hoop' };
   function pv(x, y) { return [x - OX, y - OY]; }
   var PIV = { skirt: pv(1565, 690), footL: pv(1395, 990), footR: pv(1667, 985), blouse: pv(1565, 690), handL: pv(1365, 478), handR: pv(1775, 400), head: pv(1520, 500), scarf: pv(1550, 520), glasses: pv(1500, 378), hoop: pv(1560, 745) };
@@ -17,6 +17,7 @@
   var FALL = [-900, -620, -380, -190, -60, 22, -8, 10, 0], FALLROT = [-12, 9, -7, 5, -4, 3, -2, 1, 0];
   var SEQ = [[.5, -9, -70], [1.14, 5, 10], [.95, -3, -4], [1.03, 1, 2], [1, 0, 0]];
   var SEQG = [[1.9, -14, -60], [.8, 9, 20], [1.25, -6, -8], [.95, 4, 4], [1.05, -2, 0], [1, 0, 0]];
+  var JIT = { skirt: 0, footL: 0, footR: 0, blouse: .3, handL: .3, handR: .3 };   /* pieces that must stay glued to each other barely move */
   var PI = Math.PI;
   function ease(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
   function rng(name, f) {
@@ -32,7 +33,7 @@
     return mul(mul(mul(tr(cx, cy), [c, s, -s, c, 0, 0]), [sc, 0, 0, sc * sy, 0, 0]), tr(-cx, -cy));
   }
   function local(name, t, f) {
-    var r = rng(name, f), jx = (r() * 2 - 1) * 1.6, jy = (r() * 2 - 1) * 1.6, jr = (r() * 2 - 1) * .7;
+    var r = rng(name, f), J = JIT[name] === undefined ? 1 : JIT[name], jx = (r() * 2 - 1) * 1.6 * J, jy = (r() * 2 - 1) * 1.6 * J, jr = (r() * 2 - 1) * .7 * J;
     var vis = true, tx = 0, ty = 0, rt = 0, sc = 1, sy = 1;
     if (ENTER[name] !== undefined) {
       if (t < ENTER[name]) vis = false;
@@ -48,14 +49,11 @@
       }
     }
     if (spinning) {
-      if (name === 'skirt') { tx += -A * .30 * kk * Math.cos(ph + .5); rt += 1.6 * kk * Math.sin(ph); }
-      if (name === 'blouse') { tx += -A * .13 * kk * Math.cos(ph + .9); rt += 1.2 * kk * Math.sin(ph + 1); }
+            if (name === 'blouse') { tx += -2.5 * kk * Math.cos(ph + .9); rt += .35 * kk * Math.sin(ph + 1); }
       if (name === 'head') { rt += 2.6 * Math.sin(2 * PI * 1.25 * t); ty += 2.5 * Math.sin(2 * PI * 2.5 * t); }
-      if (name === 'footL') rt += .7 * Math.sin(2 * PI * 1.3 * t);
-      if (name === 'footR') rt += .7 * Math.sin(2 * PI * 1.3 * t + PI);
     }
     if ((name === 'handL' || name === 'handR') && t >= ENTER[name] + .4) {
-      rt += (t < SPIN_T0 ? 1.2 : 2.2) * Math.sin(2 * PI * 1.7 * t + (name === 'handL' ? 0 : PI));
+      rt += (t < SPIN_T0 ? 1 : 1.6) * Math.sin(2 * PI * 1.7 * t + (name === 'handL' ? 0 : PI));
     }
     if (name === 'glasses' && t >= ENTER.glasses + .6) rt += .8 * Math.sin(2 * PI * 5 * t);
     return { tx: tx + jx, ty: ty + jy, rot: rt + jr, sc: sc, sy: sy, vis: vis };
@@ -84,16 +82,10 @@
         var w = world(src, tt, f), vis = isH ? local(src, tt, f).vis : w.vis;
         if (!vis) continue;
         var m = w.m, g = META[n];
-        if (n === 'sh_hoopskirt') {       /* hoop's shadow on the skirt: follows the hoop, clipped to the skirt */
-          var ws = world('skirt', tt, f); if (!ws.vis) continue;
-          tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, tcv.width, tcv.height);
-          tx.setTransform(k * m[0], k * m[1], k * m[2], k * m[3], k * m[4], k * m[5]); tx.drawImage(imgs[n], g[0], g[1], g[2], g[3]);
-          var gs = META.skirt, mm = ws.m; tx.globalCompositeOperation = 'destination-in';
-          tx.setTransform(k * mm[0], k * mm[1], k * mm[2], k * mm[3], k * mm[4], k * mm[5]); tx.drawImage(imgs.skirt, gs[0], gs[1], gs[2], gs[3]);
-          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(tcv, 0, 0); continue;
-        }
         ctx.setTransform(k * m[0], k * m[1], k * m[2], k * m[3], k * m[4], k * m[5]);
+        if (isH) { ctx.shadowColor = 'rgba(80,45,0,.45)'; ctx.shadowBlur = 5 * k; ctx.shadowOffsetX = -9 * k; ctx.shadowOffsetY = 10 * k; }
         ctx.drawImage(imgs[n], g[0], g[1], g[2], g[3]);
+        if (isH) ctx.shadowColor = 'transparent';
       }
     }
     function frame(now) {
@@ -106,7 +98,7 @@
     this.load = function () {
       var names = ['plate'].concat(ORDER.filter(function (n, i, a) { return a.indexOf(n) === i; })), out = {}, left = names.length;
       return new Promise(function (res) {
-        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=3'; });
+        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=4'; });
       });
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
