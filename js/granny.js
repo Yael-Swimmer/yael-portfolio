@@ -3,8 +3,10 @@
 (function () {
   'use strict';
   var DIR = 'assets/granny/', CW = 1138, CH = 1054, OX = 813, OY = 192;
-  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191]};
-  var ORDER = ['hoop_back', 'skirt', 'footL', 'footR', 'blouse', 'handL', 'handR', 'head', 'scarf', 'glasses', 'hoop_front'];
+  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191],"sh_hoop":[460,448,609,284],"sh_skirt":[507,479,557,404],"sh_blouse":[514,197,480,294],"sh_handL":[463,65,123,256],"sh_handR":[918,104,101,136],"sh_head":[626,71,207,251],"sh_footL":[415,782,290,101],"sh_footR":[728,771,341,112],"sh_hoopskirt":[561,486,365,311]};
+  var SHAD = ['sh_hoop', 'sh_skirt', 'sh_blouse', 'sh_handL', 'sh_handR', 'sh_head', 'sh_footL', 'sh_footR'];
+  var SHOF = { sh_hoop: 'hoop_front', sh_skirt: 'skirt', sh_blouse: 'blouse', sh_handL: 'handL', sh_handR: 'handR', sh_head: 'head', sh_footL: 'footL', sh_footR: 'footR', sh_hoopskirt: 'hoop_front' };
+  var ORDER = SHAD.concat(['hoop_back', 'skirt', 'sh_hoopskirt', 'footL', 'footR', 'blouse', 'handL', 'handR', 'head', 'scarf', 'glasses', 'hoop_front']);
   var PARENT = { skirt: 'root', footL: 'root', footR: 'root', blouse: 'root', handL: 'blouse', handR: 'blouse', head: 'blouse', scarf: 'blouse', glasses: 'head', hoop_back: 'hoop', hoop_front: 'hoop' };
   function pv(x, y) { return [x - OX, y - OY]; }
   var PIV = { skirt: pv(1565, 690), footL: pv(1395, 990), footR: pv(1667, 985), blouse: pv(1565, 690), handL: pv(1365, 478), handR: pv(1775, 400), head: pv(1520, 500), scarf: pv(1550, 520), glasses: pv(1500, 378), hoop: pv(1560, 745) };
@@ -68,24 +70,31 @@
 
   function Player(host) {
     var cv = document.createElement('canvas'); cv.className = 'gr-cv'; host.appendChild(cv);
-    var ctx = cv.getContext('2d'), imgs = null, k = 1, last = -1, raf = 0, t = 0, prev = 0, running = false;
+    var ctx = cv.getContext('2d'), tcv = document.createElement('canvas'), tx = tcv.getContext('2d'), imgs = null, k = 1, last = -1, raf = 0, t = 0, prev = 0, running = false;
     function size() {
       var w = host.clientWidth || 1, d = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(w * d); cv.height = Math.round(w * CH / CW * d); k = cv.width / CW; last = -1;
+      cv.width = tcv.width = Math.round(w * d); cv.height = tcv.height = Math.round(w * CH / CW * d); k = cv.width / CW; last = -1;
     }
     function paint(f) {
       var tt = f / 12 + .0001;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(imgs.plate, 0, 0, cv.width, cv.height);
-      ctx.shadowColor = 'rgba(95,60,0,.40)'; ctx.shadowBlur = 7 * k; ctx.shadowOffsetX = -8 * k; ctx.shadowOffsetY = 9 * k;
       for (var i = 0; i < ORDER.length; i++) {
-        var n = ORDER[i], w = world(n, tt, f), vis = n.indexOf('hoop') === 0 ? local(n, tt, f).vis : w.vis;
+        var n = ORDER[i], src = SHOF[n] || n, isH = src.indexOf('hoop') === 0;
+        var w = world(src, tt, f), vis = isH ? local(src, tt, f).vis : w.vis;
         if (!vis) continue;
         var m = w.m, g = META[n];
+        if (n === 'sh_hoopskirt') {       /* hoop's shadow on the skirt: follows the hoop, clipped to the skirt */
+          var ws = world('skirt', tt, f); if (!ws.vis) continue;
+          tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, tcv.width, tcv.height);
+          tx.setTransform(k * m[0], k * m[1], k * m[2], k * m[3], k * m[4], k * m[5]); tx.drawImage(imgs[n], g[0], g[1], g[2], g[3]);
+          var gs = META.skirt, mm = ws.m; tx.globalCompositeOperation = 'destination-in';
+          tx.setTransform(k * mm[0], k * mm[1], k * mm[2], k * mm[3], k * mm[4], k * mm[5]); tx.drawImage(imgs.skirt, gs[0], gs[1], gs[2], gs[3]);
+          ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(tcv, 0, 0); continue;
+        }
         ctx.setTransform(k * m[0], k * m[1], k * m[2], k * m[3], k * m[4], k * m[5]);
         ctx.drawImage(imgs[n], g[0], g[1], g[2], g[3]);
       }
-      ctx.shadowColor = 'transparent';
     }
     function frame(now) {
       if (!running) return;
@@ -95,9 +104,9 @@
       raf = requestAnimationFrame(frame);
     }
     this.load = function () {
-      var names = ['plate'].concat(ORDER), out = {}, left = names.length;
+      var names = ['plate'].concat(ORDER.filter(function (n, i, a) { return a.indexOf(n) === i; })), out = {}, left = names.length;
       return new Promise(function (res) {
-        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=1'; });
+        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=3'; });
       });
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
