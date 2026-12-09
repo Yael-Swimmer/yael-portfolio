@@ -194,3 +194,15 @@ body.pg-sharekit { --bg: #171E28; --bg2: #1E2737; --surface: #232D3F; --cream: #
 
 /* side gutters: the old page CSS let .hero / .visual padding shorthands wipe .container's side padding */
 body[class^="pg-"] .container { padding-left: clamp(16px, 4vw, 32px); padding-right: clamp(16px, 4vw, 32px); }
+
+/* ───────── hero titles: the original elegant serif (Cormorant Garamond) on ShareKit, 5K Runner and The Gymverse ───────── */
+.pg-sharekit .phero .hero__title, .pg-5k .phero .hero__title, .pg-gymverse .phero .hero__title, .pg-posts .phero .hero__title { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.01em; }
+.pg-sharekit .phero .hero__title em, .pg-5k .phero .hero__title em, .pg-gymverse .phero .hero__title em, .pg-posts .phero .hero__title em { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; letter-spacing: 0; font-size: 1em; }
+.pg-sharekit .phero .hero__title { font-weight: 400; line-height: 1.05; }
+.pg-sharekit .phero .hero__title em { font-weight: 400; }
+.pg-5k .phero .hero__title { font-weight: 500; line-height: .95; }
+.pg-5k .phero .hero__title em { font-weight: 500; }
+.pg-gymverse .phero .hero__title { font-weight: 300; line-height: .95; letter-spacing: -0.02em; }
+.pg-gymverse .phero .hero__title em { font-weight: 300; }
+.pg-posts .phero .hero__title { font-weight: 500; line-height: 1; }
+.pg-posts .phero .hero__title em { font-weight: 500; }
