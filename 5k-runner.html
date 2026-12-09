@@ -163,6 +163,7 @@
     /* Cover phone-frame display — iPhone-style glass mockup */
     .hero__cover {
       position: relative;
+      width: 100%;
       max-width: 250px;
       margin: 0 auto;
       animation: float 6s ease-in-out infinite;
@@ -220,6 +221,28 @@
       object-position: center;
       display: block;
     }
+
+    /* Hero phone: the characters of the cover run across the park (pure CSS) */
+    .cv { position: absolute; top: 0; height: 100%; aspect-ratio: 682 / 1271; left: 50%; transform: translateX(-50%); }
+    .cv img { position: absolute; max-width: none; max-height: none; object-fit: fill; }
+    .cv__bg { inset: 0; width: 100%; height: 100%; }
+    .cv .rn, .cv .pp { position: absolute; bottom: var(--b); width: var(--w); display: block; }
+    .cv .rn img, .cv .pp img { position: static; width: 100%; height: auto; display: block; transform-origin: 50% 100%; }
+    .cv .rn { left: var(--x0); }
+    .cv .pp { left: var(--l); }
+    .cv .sh { position: absolute; left: 14%; right: 6%; bottom: -1.4%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 70, 60, .26), transparent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .cv .rn { left: -46%; animation: cvRun var(--dur) linear var(--delay) infinite; }
+      .cv .rn img { animation: cvBob var(--bob) ease-in-out infinite alternate; }
+      .cv .rn .sh { animation: cvShadow var(--bob) ease-in-out infinite alternate; }
+      .cv .pp--sip img { animation: cvSip var(--dur) ease-in-out infinite; }
+      .cv .pp--stretch img { animation: cvStretch var(--dur) ease-in-out infinite; }
+    }
+    @keyframes cvRun { from { left: -46%; } to { left: 108%; } }
+    @keyframes cvBob { from { transform: translateY(0) rotate(-1.4deg) scaleY(1); } 55% { transform: translateY(-3.2%) rotate(.6deg) scaleY(1.015); } to { transform: translateY(-1%) rotate(1.4deg) scaleY(.99); } }
+    @keyframes cvShadow { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.78); opacity: .7; } }
+    @keyframes cvSip { 0%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-.9deg) translateY(-.6%); } }
+    @keyframes cvStretch { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.2deg); } }
     /* Dynamic Island — proportional to real iPhone */
     .phone__island {
       position: absolute;
@@ -618,7 +641,7 @@
         <div class="phone">
           <div class="phone__screen">
             <div class="phone__island"></div>
-            <img src="assets/5k/Cover_5K_2.webp" alt="5K Runner cover">
+            <div class="cv"><img class="cv__bg" src="assets/5k/run/scene.webp" alt="5K Runner cover"><span class="pp pp--sip" style="--w:15.312%;--l:21.994%;--b:22.502%;--dur:3.4s;z-index:1"><i class="sh"></i><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp pp--stretch" style="--w:15.084%;--l:66.276%;--b:23.053%;--dur:3.8s;z-index:1"><i class="sh"></i><img src="assets/5k/run/ch0.webp" alt=""></span><span class="rn" style="--w:36.485%;--x0:-1.173%;--b:19.906%;--dur:11s;--delay:-0.0s;--bob:0.46s;z-index:18"><i class="sh"></i><img src="assets/5k/run/ch1.webp" alt=""></span><span class="rn" style="--w:36.240%;--x0:0.000%;--b:20.456%;--dur:11s;--delay:-2.2s;--bob:0.42s;z-index:11"><i class="sh"></i><img src="assets/5k/run/ch2.webp" alt=""></span><span class="rn" style="--w:43.709%;--x0:56.305%;--b:18.804%;--dur:11s;--delay:-4.4s;--bob:0.4s;z-index:32"><i class="sh"></i><img src="assets/5k/run/ch4.webp" alt=""></span><span class="rn" style="--w:27.425%;--x0:82.111%;--b:19.434%;--dur:11s;--delay:-6.6s;--bob:0.43s;z-index:24"><i class="sh"></i><img src="assets/5k/run/ch5.webp" alt=""></span><span class="rn" style="--w:34.037%;--x0:35.191%;--b:20.063%;--dur:11s;--delay:-8.8s;--bob:0.48s;z-index:16"><i class="sh"></i><img src="assets/5k/run/ch6.webp" alt=""></span></div>
           </div>
           <div class="phone__reflection"></div>
         </div>
