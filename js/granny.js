@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var DIR = 'assets/granny/', CW = 1138, CH = 1054, OX = 813, OY = 192;
-  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191],"sh_skirt":[507,479,557,404],"sh_blouse":[514,197,480,294],"sh_handL":[463,65,123,256],"sh_handR":[918,104,101,136],"sh_head":[626,71,207,251],"sh_footL":[415,782,290,101],"sh_footR":[728,771,341,112]};
+  var META = {"hoop_back":[487,449,535,158],"skirt":[540,469,393,338],"footL":[471,794,159,174],"footR":[800,770,161,181],"blouse":[521,198,456,307],"handL":[475,205,116,121],"handR":[920,120,94,121],"head":[626,86,195,219],"scarf":[643,230,167,180],"glasses":[629,147,123,83],"hoop_front":[470,465,568,191],"sh_skirt":[507,476,557,407],"sh_blouse":[514,197,480,294],"sh_handL":[463,65,123,256],"sh_handR":[918,104,101,136],"sh_head":[626,71,207,251],"sh_footL":[415,782,290,101],"sh_footR":[728,771,341,112]};
   var SHAD = ['sh_skirt', 'sh_blouse', 'sh_handL', 'sh_handR', 'sh_head', 'sh_footL', 'sh_footR'];
   var SHOF = { sh_skirt: 'skirt', sh_blouse: 'blouse', sh_handL: 'handL', sh_handR: 'handR', sh_head: 'head', sh_footL: 'footL', sh_footR: 'footR' };
   var ORDER = SHAD.concat(['hoop_back', 'skirt', 'footL', 'footR', 'blouse', 'handL', 'handR', 'head', 'scarf', 'glasses', 'hoop_front']);
@@ -98,7 +98,7 @@
     this.load = function () {
       var names = ['plate'].concat(ORDER.filter(function (n, i, a) { return a.indexOf(n) === i; })), out = {}, left = names.length;
       return new Promise(function (res) {
-        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=4'; });
+        names.forEach(function (n) { var im = new Image(); im.decoding = 'async'; im.onload = im.onerror = function () { out[n] = im; if (--left === 0) { imgs = out; res(); } }; im.src = DIR + n + '.webp?v=5'; });
       });
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
