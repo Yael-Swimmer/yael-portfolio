@@ -236,18 +236,19 @@
     .cv .pp img { position: static; width: 100%; height: auto; display: block; }
     .cv .rn { position: absolute; display: block; }
     .cv .rn .spr { position: relative; display: block; width: 100%; overflow: hidden; }
-    .cv .rn .spr img { position: absolute; left: 0; top: 0; width: 800%; height: 100%; }
+    .cv .rn .spr img { position: absolute; left: 0; top: 0; width: 1200%; height: 100%; }
     .cv .sh { position: absolute; left: 22%; right: 8%; bottom: 3%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 70, 60, .28), transparent); }
     @media (prefers-reduced-motion: no-preference) {
       .cv .scn::before { animation: cvScroll var(--sp) linear infinite; }
       .cv .spec { animation: cvSpec var(--sp) linear infinite; }
       .cv .rn { animation: cvDrift var(--dr) ease-in-out var(--dd) infinite alternate; }
-      .cv .rn .spr img { animation: cvStep var(--cyc) steps(8) infinite; }
+      .cv .rn .spr img { animation: cvStep var(--cyc) steps(12) infinite; }
     }
     @keyframes cvScroll { to { transform: translateX(-50%); } }
     @keyframes cvSpec { to { transform: translateX(-50%); } }
     @keyframes cvStep { to { transform: translateX(-100%); } }
-    @keyframes cvDrift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+    @keyframes cvDrift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+    @media (max-width: 640px) { .cv .rn--m, .cv .spec { display: none; } }
     /* Dynamic Island — proportional to real iPhone */
     .phone__island {
       position: absolute;
@@ -646,7 +647,7 @@
         <div class="phone">
           <div class="phone__screen">
             <div class="phone__island"></div>
-            <div class="cv"><img class="cv__bg" src="assets/5k/run/scene.webp" alt="5K Runner cover"><div class="scn scn--hills" style="top:57.828%;height:10.779%;--tw:82.405%;--sp:34s"></div><div class="scn scn--bush" style="top:68.135%;height:7.081%;--tw:82.405%;--sp:3.4s"></div><div class="spec" style="--sp:4.32s"><span class="pp" style="left:14.660%;width:3.811%;bottom:21.322%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:37.809%;width:3.742%;bottom:21.479%"><img src="assets/5k/run/ch0.webp" alt=""></span><span class="pp" style="left:64.660%;width:3.811%;bottom:21.322%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:87.809%;width:3.742%;bottom:21.479%"><img src="assets/5k/run/ch0.webp" alt=""></span></div><div class="scn scn--road" style="top:80.252%;height:7.474%;--tw:76.246%;--sp:1.25s"></div><span class="rn" style="left:20.528%;width:28.209%;bottom:21.110%;--cyc:0.7s;--dr:9.0s;--dd:-2s;z-index:92"><i class="sh"></i><span class="spr" style="aspect-ratio:179/224"><img src="assets/5k/run/run6.webp?v=2" alt=""></span></span><span class="rn" style="left:-4.399%;width:37.279%;bottom:17.404%;--cyc:0.66s;--dr:7.5s;--dd:-5s;z-index:116"><i class="sh"></i><span class="spr" style="aspect-ratio:215/234"><img src="assets/5k/run/run2.webp?v=2" alt=""></span></span><span class="rn" style="left:32.991%;width:36.755%;bottom:15.363%;--cyc:0.72s;--dr:8.2s;--dd:-1s;z-index:144"><i class="sh"></i><span class="spr" style="aspect-ratio:196/239"><img src="assets/5k/run/run1.webp?v=2" alt=""></span></span><span class="rn" style="left:49.120%;width:43.954%;bottom:12.516%;--cyc:0.64s;--dr:10s;--dd:-6s;z-index:166"><i class="sh"></i><span class="spr" style="aspect-ratio:223/257"><img src="assets/5k/run/run4.webp?v=2" alt=""></span></span></div>
+            <div class="cv"><img class="cv__bg" src="assets/5k/run/scene.webp" alt="5K Runner cover"><div class="scn scn--hills" style="top:57.828%;height:10.779%;--tw:82.405%;--sp:34s"></div><div class="scn scn--bush" style="top:68.135%;height:7.081%;--tw:82.405%;--sp:3.4s"></div><div class="spec" style="--sp:4.32s"><span class="pp" style="left:14.660%;width:2.973%;bottom:24.312%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:37.809%;width:2.919%;bottom:24.312%"><img src="assets/5k/run/ch0.webp" alt=""></span><span class="pp" style="left:64.660%;width:2.973%;bottom:24.312%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:87.809%;width:2.919%;bottom:24.312%"><img src="assets/5k/run/ch0.webp" alt=""></span></div><div class="scn scn--road" style="top:80.252%;height:7.474%;--tw:76.246%;--sp:1.25s"></div><span class="rn" style="left:40.762%;width:28.699%;bottom:21.398%;--cyc:0.7s;--dr:9.0s;--dd:-2s;z-index:85"><i class="sh"></i><span class="spr" style="aspect-ratio:234/294"><img src="assets/5k/run/run6.webp?v=3" alt=""></span></span><span class="rn rn--m" style="left:-2.639%;width:37.710%;bottom:17.776%;--cyc:0.66s;--dr:7.5s;--dd:-5s;z-index:112"><i class="sh"></i><span class="spr" style="aspect-ratio:280/302"><img src="assets/5k/run/run2.webp?v=3" alt=""></span></span><span class="rn" style="left:14.370%;width:37.336%;bottom:15.553%;--cyc:0.72s;--dr:8.2s;--dd:-1s;z-index:140"><i class="sh"></i><span class="spr" style="aspect-ratio:257/309"><img src="assets/5k/run/run1.webp?v=3" alt=""></span></span><span class="rn" style="left:57.478%;width:45.178%;bottom:12.358%;--cyc:0.64s;--dr:10s;--dd:-6s;z-index:168"><i class="sh"></i><span class="spr" style="aspect-ratio:295/332"><img src="assets/5k/run/run4.webp?v=3" alt=""></span></span></div>
           </div>
           <div class="phone__reflection"></div>
         </div>
