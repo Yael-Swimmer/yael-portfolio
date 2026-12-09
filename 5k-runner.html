@@ -222,27 +222,32 @@
       display: block;
     }
 
-    /* Hero phone: the characters of the cover run across the park (pure CSS) */
-    .cv { position: absolute; top: 0; height: 100%; aspect-ratio: 682 / 1271; left: 50%; transform: translateX(-50%); }
+    /* Hero phone: the cover comes alive - the runners run in place (real leg and arm cycles), the park scrolls past */
+    .cv { position: absolute; top: 0; height: 100%; aspect-ratio: 682 / 1271; left: 50%; transform: translateX(-50%); overflow: hidden; }
     .cv img { position: absolute; max-width: none; max-height: none; object-fit: fill; }
     .cv__bg { inset: 0; width: 100%; height: 100%; }
-    .cv .rn, .cv .pp { position: absolute; bottom: var(--b); width: var(--w); display: block; }
-    .cv .rn img, .cv .pp img { position: static; width: 100%; height: auto; display: block; transform-origin: 50% 100%; }
-    .cv .rn { left: var(--x0); }
-    .cv .pp { left: var(--l); }
-    .cv .sh { position: absolute; left: 14%; right: 6%; bottom: -1.4%; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 70, 60, .26), transparent); }
+    .cv .scn { position: absolute; left: 0; right: 0; overflow: hidden; }
+    .cv .scn::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--tw) * 2); background-repeat: repeat-x; background-size: 50% 100%; }
+    .cv .scn--hills::before { background-image: url(assets/5k/run/hills.webp); }
+    .cv .scn--bush::before { background-image: url(assets/5k/run/bush.webp); }
+    .cv .scn--road::before { background-image: url(assets/5k/run/road.webp); }
+    .cv .spec { position: absolute; top: 0; bottom: 0; left: 0; width: 380%; pointer-events: none; }
+    .cv .pp { position: absolute; display: block; }
+    .cv .pp img { position: static; width: 100%; height: auto; display: block; }
+    .cv .rn { position: absolute; display: block; }
+    .cv .rn .spr { position: relative; display: block; width: 100%; overflow: hidden; }
+    .cv .rn .spr img { position: absolute; left: 0; top: 0; width: 800%; height: 100%; }
+    .cv .sh { position: absolute; left: 22%; right: 8%; bottom: 3%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 70, 60, .28), transparent); }
     @media (prefers-reduced-motion: no-preference) {
-      .cv .rn { left: -46%; animation: cvRun var(--dur) linear var(--delay) infinite; }
-      .cv .rn img { animation: cvBob var(--bob) ease-in-out infinite alternate; }
-      .cv .rn .sh { animation: cvShadow var(--bob) ease-in-out infinite alternate; }
-      .cv .pp--sip img { animation: cvSip var(--dur) ease-in-out infinite; }
-      .cv .pp--stretch img { animation: cvStretch var(--dur) ease-in-out infinite; }
+      .cv .scn::before { animation: cvScroll var(--sp) linear infinite; }
+      .cv .spec { animation: cvSpec var(--sp) linear infinite; }
+      .cv .rn { animation: cvDrift var(--dr) ease-in-out var(--dd) infinite alternate; }
+      .cv .rn .spr img { animation: cvStep var(--cyc) steps(8) infinite; }
     }
-    @keyframes cvRun { from { left: -46%; } to { left: 108%; } }
-    @keyframes cvBob { from { transform: translateY(0) rotate(-1.4deg) scaleY(1); } 55% { transform: translateY(-3.2%) rotate(.6deg) scaleY(1.015); } to { transform: translateY(-1%) rotate(1.4deg) scaleY(.99); } }
-    @keyframes cvShadow { from { transform: scaleX(1); opacity: 1; } to { transform: scaleX(.78); opacity: .7; } }
-    @keyframes cvSip { 0%, 100% { transform: rotate(0deg); } 45%, 60% { transform: rotate(-.9deg) translateY(-.6%); } }
-    @keyframes cvStretch { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1.2deg); } }
+    @keyframes cvScroll { to { transform: translateX(-50%); } }
+    @keyframes cvSpec { to { transform: translateX(-50%); } }
+    @keyframes cvStep { to { transform: translateX(-100%); } }
+    @keyframes cvDrift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
     /* Dynamic Island — proportional to real iPhone */
     .phone__island {
       position: absolute;
@@ -641,7 +646,7 @@
         <div class="phone">
           <div class="phone__screen">
             <div class="phone__island"></div>
-            <div class="cv"><img class="cv__bg" src="assets/5k/run/scene.webp" alt="5K Runner cover"><span class="pp pp--sip" style="--w:15.312%;--l:21.994%;--b:22.502%;--dur:3.4s;z-index:1"><i class="sh"></i><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp pp--stretch" style="--w:15.084%;--l:66.276%;--b:23.053%;--dur:3.8s;z-index:1"><i class="sh"></i><img src="assets/5k/run/ch0.webp" alt=""></span><span class="rn" style="--w:36.485%;--x0:-1.173%;--b:19.906%;--dur:11s;--delay:-0.0s;--bob:0.46s;z-index:18"><i class="sh"></i><img src="assets/5k/run/ch1.webp" alt=""></span><span class="rn" style="--w:36.240%;--x0:0.000%;--b:20.456%;--dur:11s;--delay:-2.2s;--bob:0.42s;z-index:11"><i class="sh"></i><img src="assets/5k/run/ch2.webp" alt=""></span><span class="rn" style="--w:43.709%;--x0:56.305%;--b:18.804%;--dur:11s;--delay:-4.4s;--bob:0.4s;z-index:32"><i class="sh"></i><img src="assets/5k/run/ch4.webp" alt=""></span><span class="rn" style="--w:27.425%;--x0:82.111%;--b:19.434%;--dur:11s;--delay:-6.6s;--bob:0.43s;z-index:24"><i class="sh"></i><img src="assets/5k/run/ch5.webp" alt=""></span><span class="rn" style="--w:34.037%;--x0:35.191%;--b:20.063%;--dur:11s;--delay:-8.8s;--bob:0.48s;z-index:16"><i class="sh"></i><img src="assets/5k/run/ch6.webp" alt=""></span></div>
+            <div class="cv"><img class="cv__bg" src="assets/5k/run/scene.webp" alt="5K Runner cover"><div class="scn scn--hills" style="top:57.828%;height:10.779%;--tw:82.405%;--sp:34s"></div><div class="scn scn--bush" style="top:68.135%;height:7.081%;--tw:82.405%;--sp:3.4s"></div><div class="spec" style="--sp:4.32s"><span class="pp" style="left:14.660%;width:3.811%;bottom:21.322%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:37.809%;width:3.742%;bottom:21.479%"><img src="assets/5k/run/ch0.webp" alt=""></span><span class="pp" style="left:64.660%;width:3.811%;bottom:21.322%"><img src="assets/5k/run/ch3.webp" alt=""></span><span class="pp" style="left:87.809%;width:3.742%;bottom:21.479%"><img src="assets/5k/run/ch0.webp" alt=""></span></div><div class="scn scn--road" style="top:80.252%;height:7.474%;--tw:76.246%;--sp:1.25s"></div><span class="rn" style="left:20.528%;width:28.209%;bottom:21.110%;--cyc:0.7s;--dr:9.0s;--dd:-2s;z-index:92"><i class="sh"></i><span class="spr" style="aspect-ratio:179/224"><img src="assets/5k/run/run6.webp" alt=""></span></span><span class="rn" style="left:-4.399%;width:36.525%;bottom:17.461%;--cyc:0.66s;--dr:7.5s;--dd:-5s;z-index:116"><i class="sh"></i><span class="spr" style="aspect-ratio:210/234"><img src="assets/5k/run/run2.webp" alt=""></span></span><span class="rn" style="left:32.991%;width:36.755%;bottom:15.363%;--cyc:0.72s;--dr:8.2s;--dd:-1s;z-index:144"><i class="sh"></i><span class="spr" style="aspect-ratio:196/239"><img src="assets/5k/run/run1.webp" alt=""></span></span><span class="rn" style="left:49.120%;width:43.954%;bottom:12.516%;--cyc:0.64s;--dr:10s;--dd:-6s;z-index:166"><i class="sh"></i><span class="spr" style="aspect-ratio:223/257"><img src="assets/5k/run/run4.webp" alt=""></span></span></div>
           </div>
           <div class="phone__reflection"></div>
         </div>
