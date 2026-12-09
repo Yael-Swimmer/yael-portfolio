@@ -931,7 +931,7 @@ try {
           if (isMock) openMock(lbMock, lbRe);
           if (isRh) {
             if (!rhPlayer) rhPlayer = new window.RhinoAnim.Player(lbRh);
-            rhPlayer.load().then(function () { if (lb.classList.contains('open')) rhPlayer.start(); });
+            rhPlayer.load().then(function () { if (lb.classList.contains('open')) { rhPlayer.restart(); rhPlayer.start(); } });
           }
         });
       });
@@ -1227,6 +1227,6 @@ try {
   <script src="js/fx.js?v=5" defer></script>
   <script src="js/fx2.js?v=1" defer></script>
   <script src="js/spread.js?v=2" defer></script>
-  <script src="js/rhino.js?v=5" defer></script>
+  <script src="js/rhino.js?v=6" defer></script>
 </body>
 </html>

@@ -59,6 +59,7 @@
     };
     this.start = function () { size(); host.classList.add('on'); if (running) return; running = true; prev = performance.now(); raf = requestAnimationFrame(frame); };
     this.pause = function () { running = false; cancelAnimationFrame(raf); };
+    this.restart = function () { t = 0; };
     this.fit = function () { if (imgs) { size(); paint(t); } };
     if ('ResizeObserver' in window) new ResizeObserver(function () { if (imgs) { size(); paint(t); } }).observe(host);
   }
