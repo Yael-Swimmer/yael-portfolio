@@ -1,0 +1,24 @@
+/* Rehavia cover: the paper-cut Jerusalem builds itself, stop-motion style (pure CSS, shadows move with their pieces) */
+.reh-stage, .lb__rh .reh-stage { position: relative; overflow: hidden; }
+.card__media .reh-stage, .lb__rh .reh-stage { position: absolute; inset: 0; }
+.reh-stage img { position: absolute; display: block; max-width: none; max-height: none; border-radius: 0; object-fit: fill; user-select: none; -webkit-user-drag: none; }
+.reh-stage .reh-plate { inset: 0; width: 100%; height: 100%; }
+.reh-stage .rp, .reh-stage .rb { position: absolute; inset: 0; pointer-events: none; }
+.reh-stage.armed .rp { opacity: 0; }
+.reh-stage.play .rp { animation-duration: .8s; animation-delay: var(--d, 0s); animation-fill-mode: both; animation-timing-function: step-end; }
+.reh-stage.play .rp--rise { animation-name: reh-rise; }
+.reh-stage.play .rp--spin { animation-name: reh-spin; animation-duration: 1s; }
+.reh-stage.play .rp--drop { animation-name: reh-drop; }
+.reh-stage.play .rp--slideL { animation-name: reh-slideL; }
+.reh-stage.play .rp--slideR { animation-name: reh-slideR; }
+.reh-stage.play .rp--wipe { animation-name: reh-wipe; animation-duration: 1.1s; }
+/* a very small hand-made wobble once everything is in place (4 poses, 6 per second) */
+.reh-stage.play .rb { animation: reh-boil .66s step-end infinite; animation-delay: calc(var(--d, 0s) + 1.2s); }
+@keyframes reh-rise { 0% { opacity: 0; transform: scaleY(.02); } 9% { opacity: 1; transform: scaleY(.22); } 22% { transform: scaleY(.5); } 36% { transform: scaleY(.8); } 52% { transform: scaleY(1.08) rotate(-.5deg); } 68% { transform: scaleY(.96) rotate(.4deg); } 84% { transform: scaleY(1.02) rotate(-.2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes reh-spin { 0% { opacity: 0; transform: scale(.1) rotate(-300deg); } 11% { opacity: 1; transform: scale(.3) rotate(-240deg); } 25% { transform: scale(.5) rotate(-170deg); } 40% { transform: scale(.75) rotate(-100deg); } 56% { transform: scale(1.08) rotate(-35deg); } 72% { transform: scale(.97) rotate(8deg); } 88% { transform: scale(1.02) rotate(-3deg); } 100% { opacity: 1; transform: none; } }
+@keyframes reh-drop { 0% { opacity: 0; transform: translateY(-22%); } 8% { opacity: 1; transform: translateY(-18%); } 22% { transform: translateY(-10%); } 36% { transform: translateY(-3%); } 48% { transform: translateY(.8%) scaleY(.94); } 60% { transform: translateY(-1.4%); } 72% { transform: translateY(0) scaleY(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes reh-slideL { 0% { opacity: 0; transform: translateX(-30%); } 15% { opacity: 1; transform: translateX(-22%); } 30% { transform: translateX(-12%); } 45% { transform: translateX(-5%); } 60% { transform: translateX(1.5%); } 78% { transform: translateX(-.6%); } 100% { opacity: 1; transform: none; } }
+@keyframes reh-slideR { 0% { opacity: 0; transform: translateX(30%); } 15% { opacity: 1; transform: translateX(22%); } 30% { transform: translateX(12%); } 45% { transform: translateX(5%); } 60% { transform: translateX(-1.5%); } 78% { transform: translateX(.6%); } 100% { opacity: 1; transform: none; } }
+@keyframes reh-wipe { 0% { opacity: 1; clip-path: inset(0 0 0 100%); } 12% { clip-path: inset(0 0 0 86%); } 24% { clip-path: inset(0 0 0 70%); } 36% { clip-path: inset(0 0 0 55%); } 48% { clip-path: inset(0 0 0 40%); } 60% { clip-path: inset(0 0 0 26%); } 72% { clip-path: inset(0 0 0 13%); } 84% { clip-path: inset(0 0 0 4%); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes reh-boil { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(.07%, -.04%) rotate(.12deg); } 50% { transform: translate(-.05%, .05%) rotate(-.1deg); } 75% { transform: translate(.03%, .06%) rotate(.08deg); } }
+@media (prefers-reduced-motion: reduce) { .reh-stage .rp, .reh-stage .rb { animation: none !important; opacity: 1 !important; clip-path: none !important; transform: none !important; } }

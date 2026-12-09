@@ -25,4 +25,4 @@
 }
 
 /* lightbox: the stage never gets taller than the screen; the whole overlay scrolls if the text is long */
-.lb__rh { width: min(100%, calc(78vh * 1810 / 1480)); justify-self: center; margin: 0 auto; }
+.lb__rh { width: min(100%, calc(78vh * var(--lbr, 1.2230))); justify-self: center; margin: 0 auto; }
