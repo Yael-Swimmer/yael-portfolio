@@ -142,12 +142,6 @@
       .step--r .step__arrow { transform: scaleX(-1) rotate(80deg) !important; margin: 0 14px -6px auto; }
     }
 
-    /* one long dry-brush pull of ink, drawn slowly */
-    .stroke { margin-top: clamp(10px, 3vw, 40px); margin-bottom: clamp(0px, 2vw, 24px); }
-    .stroke svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .stroke svg path { stroke-dasharray: 1 1.02; stroke-dashoffset: 1.02; transition: stroke-dashoffset 6.5s cubic-bezier(.35, .02, .45, 1); }
-    .stroke.in svg path { stroke-dashoffset: 0; }
-
     /* the finale: shkoyach, written letter by letter */
     .ink { padding: clamp(40px, 7vw, 90px) var(--gutter) clamp(30px, 5vw, 60px); text-align: center; }
     .ink__note { font-family: var(--he); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.5; color: var(--ink-black); margin-bottom: clamp(18px, 3vw, 34px); }
@@ -168,7 +162,6 @@
     @media (prefers-reduced-motion: reduce) {
       .shot, .chap.revealing .shot, .step > *, .step__arrow { transition: none; }
       .ink__stage img, .ink__star img { transition: none !important; }
-      .stroke svg path { transition: none; stroke-dashoffset: 0; }
       .stain, .toss.in .toss__photo, .toss.in .toss__frame { transition: none; animation: none; }
       .w { clip-path: none; transition: none; }
     }
@@ -218,17 +211,6 @@
     <p>I keep coming back to the <strong>form of the letter</strong>. Every Hebrew letter is a tiny piece of architecture, and the more I draw them, the more I see them everywhere: on signs, in books, in the type I choose for my own work.</p>
 
   </article>
-
-  <section class="stroke container" id="stroke" aria-hidden="true">
-    <svg viewBox="0 0 1800 440" role="presentation" focusable="false">
-      <defs>
-        <mask id="strokeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1800" height="440">
-          <path d="M1500.0 175.0 L1518.7 165.7 L1538.3 158.3 L1558.6 153.1 L1579.3 150.1 L1600.2 149.7 L1621.0 151.8 L1641.4 156.7 L1660.8 164.4 L1678.9 174.9 L1694.9 188.4 L1708.0 204.6 L1717.6 223.2 L1722.9 243.4 L1723.6 264.3 L1720.1 284.9 L1712.8 304.5 L1701.4 322.0 L1686.6 336.8 L1669.5 348.8 L1650.8 358.1 L1631.0 364.9 L1610.6 369.6 L1589.8 372.3 L1568.9 373.1 L1548.0 372.3 L1527.2 369.9 L1506.7 365.8 L1486.5 360.1 L1466.9 352.7 L1448.1 343.6 L1430.3 332.7 L1413.8 319.8 L1399.1 304.9 L1386.0 288.6 L1372.9 272.3 L1358.9 256.6 L1343.3 242.8 L1325.2 232.3 L1305.2 226.1 L1284.5 223.1 L1263.6 222.2 L1242.7 222.5 L1221.8 223.5 L1200.9 224.9 L1180.0 226.2 L1159.1 227.4 L1138.2 228.3 L1117.3 229.2 L1096.3 229.8 L1075.4 230.4 L1054.5 230.8 L1033.5 231.1 L1012.6 231.2 L991.7 231.3 L970.7 231.2 L949.8 231.1 L928.9 230.9 L907.9 230.6 L887.0 230.2 L866.1 229.7 L845.1 229.2 L824.2 228.6 L803.3 228.0 L782.3 227.3 L761.4 226.6 L740.5 225.9 L719.6 225.1 L698.7 224.3 L677.7 223.5 L656.8 222.7 L635.9 221.9 L615.0 221.1 L594.1 220.3 L573.1 219.5 L552.2 218.8 L531.3 218.1 L510.4 217.4 L489.4 216.7 L468.5 216.1 L447.6 215.6 L426.6 215.1 L405.7 214.7 L384.8 214.3 L363.8 214.0 L342.9 213.8 L322.0 213.7 L301.0 213.7 L280.1 213.8 L259.2 214.0 L238.2 214.3 L217.3 214.8 L196.4 215.3 L175.5 216.0 L154.5 216.8 L133.6 217.8 L112.7 218.9 L91.8 220.2 L70.9 221.7 L50.1 223.3 L30.0 225.0" fill="none" stroke="#fff" stroke-width="195" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-        </mask>
-      </defs>
-      <image href="assets/projects/ink/stroke.webp" x="0" y="0" width="1800" height="440" mask="url(#strokeMask)"/>
-    </svg>
-  </section>
 
   <section class="ink pre" id="ink" aria-label="The word shkoyach, hand-lettered">
     <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:2%;top:58%;width:190px;--sr:-18deg;--so:.96">
@@ -405,17 +387,6 @@
         }, { threshold: .05 });
         stains.forEach(function (st) { if (st.classList.contains('pre')) sio.observe(st); });
       } else { stains.forEach(function (st) { st.classList.remove('pre'); }); }
-
-      // the long brush stroke is pulled across slowly once it comes into view
-      var strokeEl = document.getElementById('stroke');
-      if (strokeEl) {
-        if ('IntersectionObserver' in window && !reduce) {
-          var stio = new IntersectionObserver(function (en) {
-            if (en[0].isIntersecting) { stio.disconnect(); strokeEl.classList.add('in'); }
-          }, { threshold: .3 });
-          stio.observe(strokeEl);
-        } else { strokeEl.classList.add('in'); }
-      }
 
       var touch = window.matchMedia && matchMedia('(hover: none)').matches;
       if (touch) {
