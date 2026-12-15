@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calligraphy — Yael Swimmer</title>
+  <meta name="description" content="A love of Hebrew calligraphy and the shape of the letter: ink, flat nibs and a lot of slow, repeated strokes.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;900&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .hero { padding: 9rem 0 3rem; text-align: center; }
+    .hero__tag { display: inline-block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 600; }
+    .hero__title { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; margin-bottom: 1.2rem; }
+    .hero__sub { font-size: 1.15rem; max-width: 620px; margin: 0 auto; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; padding: 2.5rem 0; border-top: 1px solid rgba(0,0,0,.08); border-bottom: 1px solid rgba(0,0,0,.08); margin-bottom: 4rem; }
+    .meta__item-label { display: block; margin-bottom: .5rem; }
+    .meta__item-value { font-size: 1.3rem; }
+    .article { max-width: 720px; margin: 0 auto; padding-bottom: 4rem; }
+    .article h2 { font-size: 2.4rem; margin: 2.5rem 0 1.2rem; line-height: 1.15; }
+    .article h2:first-child { margin-top: 0; }
+    .article p { font-size: 1.1rem; margin-bottom: 1.3rem; }
+    .article .lead { font-size: 1.6rem; line-height: 1.4; font-style: italic; margin-bottom: 2rem; }
+    @media (max-width: 640px) { .container { padding: 0 1.25rem; } .hero { padding: 7rem 0 2rem; } .article h2 { font-size: 1.8rem; } .article .lead { font-size: 1.3rem; } }
+
+    /* ───────── Calligraphy page ───────── */
+    .pg-calli { --ink-black: #16110E; --sepia: #8A5A2B; --parch: #F6EFE3; --parch-2: #EFE5D3; --he: 'Frank Ruhl Libre', 'Times New Roman', serif; background: var(--parch); }
+    .pg-calli .phero { background: var(--fuchsia); }
+
+    /* hero: big Hebrew word, written in with an ink wipe (right → left, the way Hebrew is written) */
+    .pg-calli .hero { padding-bottom: 1.5rem; }
+    .calli-word { display: block; font-family: var(--he); font-weight: 900; font-size: clamp(5.2rem, 20vw, 15rem); line-height: .95; color: #fff; margin: .1em 0 .05em; letter-spacing: 0; direction: rtl; clip-path: inset(0 0 0 100%); animation: ink-write 2.2s .45s cubic-bezier(.65, .05, .2, 1) forwards; text-shadow: 0 .02em 0 rgba(42,10,30,.12); }
+    @keyframes ink-write { to { clip-path: inset(-10% -4% -10% -4%); } }
+    .pg-calli .phero .hero__sub { margin-top: 1.4rem; }
+    .phero__glyphs { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .phero__glyphs span { position: absolute; font-family: var(--he); font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; animation: drift 14s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translateY(0) rotate(var(--r, 0deg)); } to { transform: translateY(-26px) rotate(calc(var(--r, 0deg) + 6deg)); } }
+    .phero__wave { display: block; width: 100%; height: 38px; margin-top: 2.5rem; fill: var(--parch); position: relative; z-index: 1; }
+
+    /* main visual: Best */
+    .pg-calli .visual { padding: 1rem 0 3rem; max-width: 470px; margin: -1rem auto 0; position: relative; z-index: 2; }
+    .pg-calli .visual figure { margin: 0; position: relative; }
+    .pg-calli .visual img { width: 100%; height: auto; display: block; border-radius: 6px; transform: rotate(-1.6deg); box-shadow: 0 40px 70px -30px rgba(22,17,14,.55); }
+    .pg-calli .visual figcaption { margin-top: 1rem; font-size: .92rem; line-height: 1.5; font-style: italic; color: var(--muted); text-align: center; }
+    .pg-calli .visual::after { content: ""; position: absolute; width: 130px; height: 28px; left: 50%; top: -6px; margin-left: -65px; background: rgba(230,0,126,.22); transform: rotate(3deg); border-radius: 2px; }
+
+    .pg-calli .article p { color: rgba(22,17,14,.88); }
+    .pg-calli .article p strong { color: var(--ink-black); }
+    .pg-calli .article h2 em { color: var(--sepia); }
+    .pg-calli .meta__item-label { color: var(--sepia); }
+    .pg-calli .meta { border-color: rgba(22,17,14,.15) !important; }
+    .pg-calli .article .lead { color: var(--ink-black); }
+
+    /* flourish divider */
+    .flourish { display: block; width: min(300px, 70%); height: auto; margin: 2.2rem auto; color: var(--sepia); opacity: .85; }
+    .flourish path { stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.2s cubic-bezier(.5,.1,.2,1); }
+    .flourish.in path { stroke-dashoffset: 0; }
+
+    /* the alphabet */
+    .alefbet { padding: clamp(36px, 6vw, 72px) 0 clamp(20px, 4vw, 40px); text-align: center; }
+    .alefbet__label { font-family: var(--serif); font-style: italic; color: var(--sepia); font-size: 1.15rem; margin-bottom: .6rem; }
+    .alefbet__row { direction: rtl; font-family: var(--he); font-weight: 900; font-size: clamp(2.6rem, 8.2vw, 6.4rem); line-height: 1.06; color: var(--ink-black); display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .06em; max-width: 1000px; margin: 0 auto; }
+    .alefbet__row span { display: inline-block; cursor: default; transition: transform .5s cubic-bezier(.2,1.6,.3,1), color .25s; }
+    .alefbet__row span:hover, .alefbet__row span.pop { transform: translateY(-.12em) scale(1.28) rotate(-5deg); color: var(--fuchsia); }
+
+    /* the scattered gallery */
+    .scatter { position: relative; padding: clamp(28px, 5vw, 60px) 0 clamp(50px, 8vw, 110px); overflow-x: clip; }
+    .scatter__head { text-align: center; margin-bottom: clamp(26px, 5vw, 56px); }
+    .scatter__head h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 400; }
+    .scatter__head h2 em { font-family: var(--serif); font-style: italic; color: var(--sepia); font-size: 1.06em; letter-spacing: -.01em; }
+    .scatter__head p { margin-top: .6rem; font-size: 1rem; color: var(--muted); font-style: italic; }
+    .scatter__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 14px; row-gap: 0; max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+    .shot { grid-column: var(--c) / span var(--s); grid-row: var(--row); margin-top: var(--y, 0px); position: relative; z-index: 1; transform: rotate(var(--r, 0deg)); transition: transform .65s cubic-bezier(.2, 1.45, .3, 1), z-index 0s .15s, opacity .5s, filter .5s; cursor: zoom-in; outline: none; }
+    .shot__frame { display: block; background: #fff; padding: 7px 7px 0; border-radius: 4px; box-shadow: 0 22px 44px -26px rgba(22,17,14,.6), 0 2px 6px rgba(22,17,14,.12); transition: box-shadow .5s; overflow: hidden; }
+    .shot img, .shot video { display: block; width: 100%; height: auto; background: var(--parch-2); }
+    .shot__cap { display: block; font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.2; color: var(--ink-black); padding: .55rem .15rem .7rem; opacity: 0; transform: translateY(-6px); transition: opacity .4s .1s, transform .4s .1s; background: #fff; }
+    /* hover: it grows, straightens up and floats above everything */
+    .shot:hover, .shot:focus-visible, .shot.is-up { transform: rotate(0deg) scale(var(--grow, 1.42)); z-index: 30; transition: transform .65s cubic-bezier(.2, 1.45, .3, 1), z-index 0s 0s, opacity .5s, filter .5s; }
+    .shot:hover .shot__frame, .shot:focus-visible .shot__frame, .shot.is-up .shot__frame { box-shadow: 0 50px 80px -30px rgba(22,17,14,.7), 0 4px 12px rgba(22,17,14,.14); }
+    .shot:hover .shot__cap, .shot:focus-visible .shot__cap, .shot.is-up .shot__cap { opacity: 1; transform: none; }
+    .scatter__grid:has(.shot:hover) .shot:not(:hover), .scatter__grid:has(.shot.is-up) .shot:not(.is-up) { opacity: .45; filter: grayscale(.9) blur(1.2px); }
+    /* arrival */
+    .shot.pre { opacity: 0; transform: translateY(46px) rotate(calc(var(--r, 0deg) * 2.4)) scale(.94); }
+    .shot.pre.in { opacity: 1; transform: rotate(var(--r, 0deg)); }
+    .shot.pre { transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .9s; }
+    .shot.pre.in:hover, .shot.pre.in.is-up { transform: rotate(0deg) scale(var(--grow, 1.42)); }
+
+    @media (max-width: 760px) {
+      .scatter__grid { grid-template-columns: repeat(6, 1fr); column-gap: 12px; row-gap: 14px; padding: 0 16px; }
+      .shot { grid-column: span 3; grid-row: auto; margin-top: 0; --grow: 1.24; transform: rotate(calc(var(--r, 0deg) * .6)); }
+      .shot:nth-child(even) { margin-top: 38px; }
+      .shot:nth-child(odd) { transform-origin: 0 50%; }
+      .shot:nth-child(even) { transform-origin: 100% 50%; }
+      .shot.pre.in { transform: rotate(calc(var(--r, 0deg) * .6)); }
+      .shot__cap { font-size: .95rem; }
+    }
+
+    /* the cute peek */
+    .peek { position: relative; max-width: 720px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: flex-end; gap: clamp(18px, 4vw, 40px); min-height: 220px; }
+    .peek__txt { flex: 1; padding-bottom: 2.4rem; }
+    .peek__txt p { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.25; color: var(--ink-black); }
+    .peek__txt small { display: block; margin-top: .6rem; font-size: .9rem; color: var(--sepia); letter-spacing: .04em; }
+    .peek__pic { flex: 0 0 min(260px, 44%); height: 270px; overflow: hidden; position: relative; border-radius: 22px 22px 0 0; }
+    .peek__pic img { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: auto; border-radius: 22px 22px 0 0; transform: translateY(72%) rotate(5deg); transform-origin: 50% 100%; transition: transform 1.2s .15s cubic-bezier(.2, 1.35, .3, 1); box-shadow: 0 -12px 40px -18px rgba(22,17,14,.5); }
+    .peek.in .peek__pic img { transform: translateY(0) rotate(-2deg); }
+    @media (max-width: 560px) { .peek { padding: 0 1.25rem; } .peek__pic { height: 230px; } }
+
+    .pg-calli .outcome { padding-top: clamp(24px, 4vw, 50px); }
+    @media (prefers-reduced-motion: reduce) {
+      .calli-word { animation: none; clip-path: none; }
+      .phero__glyphs span { animation: none; }
+      .flourish path { transition: none; stroke-dashoffset: 0; }
+      .shot, .shot.pre { transition: none; }
+      .shot.pre { opacity: 1; transform: rotate(var(--r, 0deg)); }
+      .peek__pic img { transition: none; transform: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/pink.css?v=12">
+</head>
+<body class="pg-survivor pg-calli">
+
+  <div class="pprogress" id="pprogress"></div>
+  <nav class="pnav" id="pnav">
+    <a class="pnav__logo" href="index.html">Yael Swimmer</a>
+    <a class="pnav__back" href="index.html#work"><span aria-hidden="true">←</span> All projects</a>
+  </nav>
+
+  <header class="phero">
+    <div class="phero__glyphs" aria-hidden="true">
+      <span style="right:6%;top:18%;font-size:9rem;--r:-8deg">ש</span>
+      <span style="left:5%;top:34%;font-size:12rem;--r:6deg;animation-delay:-4s">א</span>
+      <span style="right:22%;bottom:6%;font-size:7rem;--r:10deg;animation-delay:-7s">ק</span>
+      <span style="left:24%;top:8%;font-size:6rem;--r:-5deg;animation-delay:-2s">ל</span>
+    </div>
+    <div class="hero container">
+      <span class="hero__tag">Lettering · Hebrew · Ink on paper</span>
+      <h1 class="hero__title">Hebrew <em>Calligraphy</em></h1>
+      <span class="calli-word" lang="he" dir="rtl" aria-hidden="true">קליגרפיה</span>
+      <p class="hero__sub">A love of Hebrew letters, and of the way a single stroke gives each one its shape.</p>
+    </div>
+    <svg class="phero__wave" viewBox="0 0 1440 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38V22C120 4 240 4 360 18s240 20 360 8 240-24 360-12 240 22 360 6V38z"/></svg>
+  </header>
+
+  <section class="visual container">
+    <figure>
+      <img fetchpriority="high" decoding="async" src="assets/projects/kal-best.webp" alt="Rows of Hebrew letters painted in black ink on white sheets, with cups of ink on the table beside them" width="1012" height="1800">
+      <figcaption>A table full of ink, and rows of the same letters, again and again.</figcaption>
+    </figure>
+  </section>
+
+  <section class="container">
+    <div class="meta">
+      <div class="meta__item"><span class="meta__item-label">Craft</span><span class="meta__item-value">Hebrew calligraphy</span></div>
+      <div class="meta__item"><span class="meta__item-label">Tools</span><span class="meta__item-value">Flat nibs, ink &amp; paper</span></div>
+      <div class="meta__item"><span class="meta__item-label">Focus</span><span class="meta__item-value">The shape of the letter</span></div>
+      <div class="meta__item"><span class="meta__item-label">Pace</span><span class="meta__item-value">Slow, steady, repeated</span></div>
+    </div>
+  </section>
+
+  <article class="article container">
+    <p class="lead">I love calligraphy, and Hebrew most of all.</p>
+
+    <h2>Where typography <em>starts</em></h2>
+    <p>For me, calligraphy is the <strong>origin story of typography</strong>. Before there were fonts, there was a hand, a flat nib and a stroke. Writing a Hebrew letter slowly, by hand, shows how it is actually built: where the weight sits, how a corner turns, why the space inside a letter matters as much as the ink around it.</p>
+    <p>I keep coming back to the <strong>form of the letter</strong>. Every Hebrew letter is a tiny piece of architecture, and the more I draw them, the more I see them everywhere: on signs, in books, in the type I choose for my own work.</p>
+
+    <svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 24c28-22 52 14 84-2s38-14 60-2 40 16 66 0 40-14 78 2"/><path d="M130 33c10 4 26 4 40 0" stroke-width="1.8"/></svg>
+  </article>
+
+  <section class="alefbet" aria-label="The Hebrew alphabet">
+    <p class="alefbet__label">Twenty-two letters, endless ways to draw them</p>
+    <div class="alefbet__row" lang="he" dir="rtl" id="alefbet"></div>
+  </section>
+
+  <section class="scatter" aria-label="Photos from the calligraphy practice">
+    <div class="scatter__head container">
+      <h2>From a blank sheet <em>to the letter</em></h2>
+      <p>Hover over a photo (or tap it) to bring it closer.</p>
+    </div>
+
+    <div class="scatter__grid" id="scatter">
+      <figure class="shot pre" tabindex="0" style="--row:1;--c:1;--s:3;--y:30px;--r:-3.5deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-02.webp" alt="A blank sheet of paper and a cup of black ink on the table" width="619" height="1100"><span class="shot__cap">It starts with a blank sheet.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:1;--c:5;--s:3;--y:0px;--r:2.4deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-03.webp" alt="A thin flat wooden nib lying on white paper" width="619" height="1100"><span class="shot__cap">The tool: a flat edge.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:1;--c:9;--s:3;--y:70px;--r:-1.6deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-04.webp" alt="Rows of pale brown test strokes on a large sheet" width="619" height="1100"><span class="shot__cap">First, just strokes.</span></span></figure>
+
+      <figure class="shot pre" tabindex="0" style="--row:2;--c:3;--s:3;--y:-10px;--r:2.8deg"><span class="shot__frame"><video muted loop playsinline autoplay preload="metadata" poster="assets/videos/kal-nib-poster.webp" aria-label="A hand pulling a flat nib across the paper to make a stroke"><source src="assets/videos/kal-nib.mp4" type="video/mp4"></video><span class="shot__cap">One pull of the nib.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:2;--c:8;--s:3;--y:50px;--r:-2.6deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-05.webp" alt="Dozens of fine parallel lines drawn across a page, in black and white" width="619" height="1100"><span class="shot__cap">Rhythm, line after line.</span></span></figure>
+
+      <figure class="shot pre" tabindex="0" style="--row:3;--c:1;--s:3;--y:30px;--r:-2.2deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-07.webp" alt="Curved brown strokes drawn on white paper beside a nib" width="619" height="1100"><span class="shot__cap">Curves that will become letters.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:3;--c:5;--s:3;--y:-20px;--r:3deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-08.webp" alt="Grey brush strokes in the shapes of Hebrew letters" width="619" height="1100"><span class="shot__cap">Strokes start to look like letters.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:3;--c:9;--s:3;--y:40px;--r:-3deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-09.webp" alt="Brown ink Hebrew letters on a sheet, with a cup of coffee beside it" width="619" height="1100"><span class="shot__cap">Brown ink, and coffee.</span></span></figure>
+
+      <figure class="shot pre" tabindex="0" style="--row:4;--c:3;--s:3;--y:10px;--r:2deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-10.webp" alt="A screen showing the full Hebrew alphabet, in black and white" width="619" height="1100"><span class="shot__cap">The whole alphabet, up on the screen.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:4;--c:7;--s:3;--y:60px;--r:-2.8deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-11.webp" alt="A crowded work table with ink jars, brushes and sheets of Hebrew letters" width="619" height="1100"><span class="shot__cap">A busy, inky table.</span></span></figure>
+      <figure class="shot pre" tabindex="0" style="--row:4;--c:10;--s:3;--y:-20px;--r:3.4deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-12.webp" alt="A close-up of a sheet of Hebrew letters in bold black strokes" width="825" height="1100"><span class="shot__cap">Same letter, getting better.</span></span></figure>
+
+      <figure class="shot pre" tabindex="0" style="--row:5;--c:5;--s:3;--y:30px;--r:-2.2deg"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-01.webp" alt="A vase of flowers on a table in front of a yellow graffiti wall" width="619" height="1100"><span class="shot__cap">A flower break, between sheets.</span></span></figure>
+    </div>
+  </section>
+
+  <section class="peek" id="peek" aria-label="A photo of Yael">
+    <div class="peek__txt">
+      <p>Somewhere between the ink and the letters, I stop for a sip of juice.</p>
+      <small>Me, mid-session</small>
+    </div>
+    <div class="peek__pic">
+      <img loading="lazy" decoding="async" src="assets/projects/kal-me.webp" alt="Yael sipping orange juice through a straw, with a sheet of large Hebrew letters in front of her" width="761" height="1100">
+    </div>
+  </section>
+
+  <section class="container outcome">
+    <article class="article">
+      <h2>What it <em>gave me</em></h2>
+      <p>A better eye for letters. Calligraphy slows me down enough to notice the small decisions inside every shape, and I carry that into the typography of everything I design.</p>
+    </article>
+  </section>
+
+  <footer class="pfoot">
+    <a class="pnext" href="paper-cutouts.html"><small>Next project</small><span>Paper Cutouts <i aria-hidden="true">↗</i></span></a>
+    <div class="pfoot__row"><a href="index.html#work">← All projects</a><a href="mailto:yaelyaels@gmail.com">yaelyaels@gmail.com</a></div>
+    <div class="pfoot__brand" aria-hidden="true">Yael Swimmer</div>
+    <p class="pfoot__legal">© 2026 Yael Swimmer · Marketing &amp; Creative Designer</p>
+  </footer>
+
+  <script src="js/pink.js?v=7"></script>
+  <script>
+    (function () {
+      // the alphabet
+      var row = document.getElementById('alefbet');
+      if (row) {
+        'אבגדהוזחטיכלמנסעפצקרשת'.split('').forEach(function (ch) {
+          var s = document.createElement('span'); s.textContent = ch; row.appendChild(s);
+        });
+        var letters = [].slice.call(row.children), i = 0;
+        // a gentle wave of pops when the row scrolls into view
+        if ('IntersectionObserver' in window) {
+          var wave = new IntersectionObserver(function (en) {
+            if (!en[0].isIntersecting) return; wave.disconnect();
+            letters.forEach(function (l, k) { setTimeout(function () { l.classList.add('pop'); setTimeout(function () { l.classList.remove('pop'); }, 420); }, k * 55); });
+          }, { threshold: .5 });
+          wave.observe(row);
+        }
+      }
+
+      // scattered photos: arrival + tap-to-grow on touch screens
+      var shots = [].slice.call(document.querySelectorAll('.shot'));
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !reduce) {
+        var io = new IntersectionObserver(function (en) {
+          en.forEach(function (e) {
+            if (e.isIntersecting) {
+              var d = (shots.indexOf(e.target) % 3) * 110;
+              setTimeout(function () { e.target.classList.add('in'); setTimeout(function () { e.target.classList.remove('pre', 'in'); }, 1150); }, d);
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+        shots.forEach(function (s) { io.observe(s); });
+      } else { shots.forEach(function (s) { s.classList.add('in'); }); }
+
+      var touch = window.matchMedia && matchMedia('(hover: none)').matches;
+      if (touch) {
+        shots.forEach(function (s) {
+          s.addEventListener('click', function (ev) {
+            var was = s.classList.contains('is-up');
+            shots.forEach(function (o) { o.classList.remove('is-up'); });
+            if (!was) s.classList.add('is-up');
+            ev.stopPropagation();
+          });
+        });
+        document.addEventListener('click', function () { shots.forEach(function (o) { o.classList.remove('is-up'); }); });
+      }
+
+      // flourish + peek
+      var fl = document.querySelector('.flourish'), pk = document.getElementById('peek');
+      if ('IntersectionObserver' in window) {
+        var o2 = new IntersectionObserver(function (en) {
+          en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o2.unobserve(e.target); } });
+        }, { threshold: .35 });
+        if (fl) o2.observe(fl); if (pk) o2.observe(pk);
+      } else { if (fl) fl.classList.add('in'); if (pk) pk.classList.add('in'); }
+    })();
+  </script>
+</body>
+</html>
