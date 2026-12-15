@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;900&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
     .hero { padding: 9rem 0 3rem; text-align: center; }
     .hero__tag { display: inline-block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.5rem; font-weight: 600; }
@@ -51,12 +52,37 @@
     .pg-calli .phero .hero__sub { margin-top: 1.4rem; }
     .pg-calli .phero { padding-bottom: clamp(30px, 5vw, 56px); }
 
-    /* main visual: Best */
-    .pg-calli .visual { padding: 1rem 0 3rem; max-width: 470px; margin: -1rem auto 0; position: relative; z-index: 2; }
-    .pg-calli .visual figure { margin: 0; position: relative; }
-    .pg-calli .visual img { width: 100%; height: auto; display: block; border-radius: 6px; transform: rotate(-1.6deg); box-shadow: 0 40px 70px -30px rgba(22,17,14,.55); }
-    .pg-calli .visual figcaption { margin-top: 1rem; font-family: var(--script); font-size: 1.25rem; line-height: 1.4; font-style: italic; color: var(--muted); text-align: center; }
-    .pg-calli .visual::after { content: ""; position: absolute; width: 130px; height: 28px; left: 50%; top: -6px; margin-left: -65px; background: rgba(230,0,126,.22); transform: rotate(3deg); border-radius: 2px; }
+    /* main visual: Best, thrown onto the table */
+    .pg-calli .visual { position: relative; max-width: 440px; margin: clamp(40px, 6vw, 72px) auto 0; padding: 0 0 3rem; }
+    .toss__photo { margin: 0; position: relative; transform: rotate(-3deg); }
+    .toss__frame { display: block; background: #fff; padding: 10px; border-radius: 3px; box-shadow: 0 34px 60px -30px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.16); }
+    .toss__frame img { display: block; width: 100%; height: auto; }
+    .pg-calli .visual figcaption { margin-top: 1.2rem; font-family: var(--script); font-size: 1.25rem; line-height: 1.4; font-style: italic; color: var(--muted); text-align: center; }
+    .toss.pre .toss__photo { opacity: 0; }
+    .toss.in .toss__photo { animation: toss 1.25s cubic-bezier(.3, .9, .3, 1) both; }
+    @keyframes toss {
+      0%   { opacity: 0; transform: translate(70px, -260px) rotate(21deg) scale(1.3); }
+      14%  { opacity: 1; }
+      52%  { transform: translate(0, 0) rotate(-7deg) scale(.97); }
+      70%  { transform: translate(-6px, -10px) rotate(0deg) scale(1.012); }
+      86%  { transform: translate(0, 2px) rotate(-3.6deg) scale(.998); }
+      100% { transform: none; opacity: 1; } }
+    .toss.in .toss__frame { animation: toss-shadow 1.25s ease-out both; }
+    @keyframes toss-shadow { 0% { box-shadow: 0 110px 120px -40px rgba(22,17,14,.35), 0 3px 8px rgba(22,17,14,.1); } 52% { box-shadow: 0 14px 24px -14px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.2); } 100% { box-shadow: 0 34px 60px -30px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.16); } }
+
+    /* ink + coffee stains, kept to a few, always behind the content */
+    .stain { position: absolute; z-index: -1; pointer-events: none; user-select: none; height: auto; mix-blend-mode: multiply; transform: rotate(var(--sr, 0deg)); opacity: var(--so, .9); transition: opacity .8s, transform .9s cubic-bezier(.2, 1.5, .4, 1); }
+    .pg-calli .visual .stain, .pg-calli .stain { box-shadow: none !important; }
+    .stain.pre { opacity: 0; transform: rotate(var(--sr, 0deg)) scale(.7); }
+    .toss .stain { z-index: -1; }
+    .toss .stain--coffee { left: -38%; top: 6%; width: 64%; --sr: -14deg; --so: .85; transition-delay: .7s; }
+    .toss .stain--ink { right: -50%; bottom: 8%; width: 70%; --sr: 8deg; transition-delay: .5s; }
+    .article, .ink, .story, .outcome { position: relative; }
+    @media (max-width: 1100px) { .stain--gutter { display: none; } }
+    @media (max-width: 700px) {
+      .toss .stain--coffee { left: -22%; width: 52%; top: 2%; }
+      .toss .stain--ink { right: -22%; width: 52%; bottom: 10%; }
+    }
 
     .pg-calli .article p { color: rgba(22,17,14,.88); }
         .pg-calli .article h2 em { color: var(--sepia); }
@@ -86,22 +112,21 @@
 
     /* the text beside each photo, with a hand-drawn arrow pointing at it */
     .step { position: relative; max-width: 400px; }
-    .step--l { padding-left: 84px; }      /* text sits right of the photo, arrow points left */
-    .step--r { padding-right: 84px; justify-self: end; text-align: left; } /* text sits left of the photo, arrow points right */
+    .step--l { padding-left: 100px; }      /* text sits right of the photo, arrow points left */
+    .step--r { padding-right: 100px; justify-self: end; text-align: left; } /* text sits left of the photo, arrow points right */
     .step__n { display: block; font-family: var(--script); font-style: italic; font-size: 1.4rem; color: var(--sepia); margin-bottom: .15rem; }
     .step h3 { font-family: var(--script); font-style: italic; font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; color: var(--ink-black); margin-bottom: .5rem; }
     .step p { font-family: var(--script); font-style: italic; font-size: 1.32rem; line-height: 1.38; color: rgba(22,17,14,.85); }
-    .step__arrow { position: absolute; top: 4px; width: 70px; height: auto; color: var(--sepia); }
-    .step--l .step__arrow { left: 0; }
-    .step--r .step__arrow { right: 0; transform: scaleX(-1); }
-    .step__arrow path { stroke-dasharray: 180; stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(.5, .1, .2, 1) .9s; }
+    .step__arrow { position: absolute; top: 0; width: 88px; height: auto; --p: 118; -webkit-mask-image: linear-gradient(to left, #000 calc(var(--p) * 1% - 18%), transparent calc(var(--p) * 1%)); mask-image: linear-gradient(to left, #000 calc(var(--p) * 1% - 18%), transparent calc(var(--p) * 1%)); transition: --p 1.1s cubic-bezier(.5, .1, .3, 1) .9s; }
+    .step--l .step__arrow { left: 0; transform: rotate(var(--arot, 0deg)); }
+    .step--r .step__arrow { right: 0; transform: scaleX(-1) rotate(var(--arot, 0deg)); }
     .step > * { transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); }
     .step__n { transition-delay: .5s; } .step h3 { transition-delay: .62s; } .step p { transition-delay: .76s; }
 
     /* arrival: the photo drops in, then the words, then the arrow draws itself */
     .chap.pre .shot { opacity: 0; transform: translateY(50px) rotate(calc(var(--r, 0deg) * 2.4)) scale(.93); }
     .chap.pre .step > * { opacity: 0; transform: translateY(16px); }
-    .chap.pre .step__arrow path { stroke-dashoffset: 180; }
+    .chap.pre .step__arrow { --p: 0; }
     .chap.revealing .shot { transition: transform 1.1s cubic-bezier(.2, .8, .2, 1), opacity .9s; }
 
     @media (max-width: 760px) {
@@ -113,7 +138,7 @@
       .chap .step { width: 90%; padding: 0 !important; max-width: none; }
       .step--r { justify-self: auto; }
       .step p { font-size: 1.25rem; }
-      .step__arrow { position: static; display: block; width: 56px; margin: 0 0 6px 22px; transform: rotate(90deg); }
+      .step__arrow { position: static; display: block; width: 66px; margin: 0 0 4px 22px; transform: rotate(90deg); }
       .step--r .step__arrow { transform: scaleX(-1) rotate(90deg); margin: 0 22px 6px auto; }
     }
 
@@ -121,7 +146,12 @@
     .ink { padding: clamp(40px, 7vw, 90px) var(--gutter) clamp(30px, 5vw, 60px); text-align: center; }
     .ink__note { font-family: var(--he); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.5; color: var(--ink-black); margin-bottom: clamp(18px, 3vw, 34px); }
     .ink__note b { font-weight: 900; }
-    .ink__star { color: var(--fuchsia); font-weight: 900; margin-inline-start: .15em; }
+    .ink__star { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: baseline; }
+    .ink__star img { position: absolute; left: .4rem; top: -3.4rem; width: 6.6rem; height: auto; --p: 125; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--p) * 1% - 22%), transparent calc(var(--p) * 1%)); mask-image: radial-gradient(circle at 50% 50%, #000 calc(var(--p) * 1% - 22%), transparent calc(var(--p) * 1%)); }
+    .ink.pre .ink__star img { --p: 0; }
+    .ink.writing .ink__star img { transition: --p 1.1s cubic-bezier(.4, .1, .3, 1) .15s; }
+    .ink__note { margin-top: 1.6rem; }
+    @media (max-width: 600px) { .ink__star img { width: 5.2rem; top: -2.4rem; } }
     @property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
     .ink__stage { position: relative; width: min(780px, 100%); margin: 0 auto; aspect-ratio: 1593 / 1329; }
     .ink__stage img { position: absolute; display: block; height: auto; --p: 116; -webkit-mask-image: linear-gradient(to bottom left, #000 calc(var(--p) * 1% - 16%), transparent calc(var(--p) * 1%)); mask-image: linear-gradient(to bottom left, #000 calc(var(--p) * 1% - 16%), transparent calc(var(--p) * 1%)); }
@@ -130,8 +160,9 @@
 
     .pg-calli .outcome { padding-top: clamp(24px, 4vw, 50px); }
     @media (prefers-reduced-motion: reduce) {
-      .shot, .chap.revealing .shot, .step > *, .step__arrow path { transition: none; }
-      .ink__stage img { transition: none !important; }
+      .shot, .chap.revealing .shot, .step > *, .step__arrow { transition: none; }
+      .ink__stage img, .ink__star img { transition: none !important; }
+      .stain, .toss.in .toss__photo, .toss.in .toss__frame { transition: none; animation: none; }
       .w { clip-path: none; transition: none; }
     }
   </style>
@@ -153,9 +184,11 @@
     </div>
   </header>
 
-  <section class="visual container">
-    <figure>
-      <img fetchpriority="high" decoding="async" src="assets/projects/kal-best.webp" alt="Rows of Hebrew letters painted in black ink on white sheets, with cups of ink on the table beside them" width="1012" height="1800">
+  <section class="visual container toss pre" id="toss">
+    <img class="stain stain--coffee pre" src="assets/projects/ink/coffee-1.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="stain stain--ink pre" src="assets/projects/ink/splat-1.webp" alt="" aria-hidden="true" decoding="async">
+    <figure class="toss__photo">
+      <span class="toss__frame"><img fetchpriority="high" decoding="async" src="assets/projects/kal-best.webp" alt="Rows of Hebrew letters painted in black ink on white sheets, with cups of ink on the table beside them" width="1012" height="1800"></span>
       <figcaption>A table full of ink, and rows of the same letters, again and again.</figcaption>
     </figure>
   </section>
@@ -170,6 +203,7 @@
   </section>
 
   <article class="article container">
+    <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:calc(100% + 40px);top:46%;width:130px;--sr:24deg;--so:.88">
     <p class="lead">I love calligraphy, and Hebrew most of all.</p>
 
     <h2>Where typography <em>starts</em></h2>
@@ -179,7 +213,8 @@
   </article>
 
   <section class="ink pre" id="ink" aria-label="The word shkoyach, hand-lettered">
-    <p class="ink__note" lang="he" dir="rtl"><span class="ink__star">*</span>שכוייח = &quot;יישר כוחך&quot;<br>פירוש חופשי: &quot;וואלה, כל הכבוד, אחי!&quot;</p>
+    <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:2%;top:58%;width:190px;--sr:-18deg;--so:.9">
+    <p class="ink__note" lang="he" dir="rtl"><span class="ink__star"><img src="assets/projects/ink/star.webp" alt="*" width="600" height="600" decoding="async"></span>שכוייח = &quot;יישר כוחך&quot;<br>פירוש חופשי: &quot;וואלה, כל הכבוד, אחי!&quot;</p>
     <div class="ink__stage" role="img" aria-label="The Hebrew word shkoyach hand-lettered three times in black ink with a flat nib">
       <img decoding="async" src="assets/projects/shk/l01.webp" alt="" style="left:76.836%;top:9.33%;width:20.841%;--w:0.0s;--d:0.89s">
       <img decoding="async" src="assets/projects/shk/l02.webp" alt="" style="left:59.385%;top:8.051%;width:14.689%;--w:0.27s;--d:0.73s">
@@ -211,57 +246,61 @@
       <p>The journey of a letter, one photo at a time. Hover over a photo (or tap it) to bring it closer.</p>
     </div>
     <div class="story" id="story">
+      <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-3.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="right:-1%;top:9%;width:120px;--sr:-30deg;--so:.85">
+      <img class="stain stain--gutter stain--coffee pre" src="assets/projects/ink/coffee-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="left:-7%;top:30%;width:230px;--sr:60deg;--so:.8">
+      <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="right:-4%;top:55%;width:170px;--sr:140deg;--so:.88">
+      <img class="stain stain--gutter stain--ink pre" src="assets/projects/ink/splat-1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="right:-2%;top:93%;width:210px;--sr:-100deg;--so:.9">
       <div class="chap pre" style="--ic:2;--is:3;--tc:6;--ts:4;--iy:10px;--r:-3.5deg;--al:flex-start;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-02.webp" alt="A blank sheet of paper and a cup of black ink on the table" width="619" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">01</span><h3>A blank sheet</h3><p>It all starts with nothing: a clean sheet, a cup of ink and a letter I have not drawn yet.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-01.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:88px;top:5px;--arot:4.1deg"><span class="step__n">01</span><h3>A blank sheet</h3><p>It all starts with nothing: a clean sheet, a cup of ink and a letter I have not drawn yet.</p></div>
       </div>
       <div class="chap pre" style="--ic:8;--is:3;--tc:3;--ts:4;--iy:40px;--r:2.4deg;--al:flex-end;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-03.webp" alt="A thin flat wooden nib lying on white paper" width="619" height="1100"></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">02</span><h3>A flat edge</h3><p>The pen is a flat piece of wood. Its edge decides everything: where a stroke is thick, and where it turns thin.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-02.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:96px;top:-6px;--arot:4.8deg"><span class="step__n">02</span><h3>A flat edge</h3><p>The pen is a flat piece of wood. Its edge decides everything: where a stroke is thick, and where it turns thin.</p></div>
       </div>
       <div class="chap pre" style="--ic:3;--is:3;--tc:7;--ts:4;--iy:0px;--r:-2deg;--al:flex-start;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-04.webp" alt="Rows of pale brown test strokes on a large sheet" width="619" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">03</span><h3>Just strokes</h3><p>Before any letter, only strokes. Pull, press, lift, over and over, until the hand starts to remember.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-03.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:87px;top:14px;--arot:-6.3deg"><span class="step__n">03</span><h3>Just strokes</h3><p>Before any letter, only strokes. Pull, press, lift, over and over, until the hand starts to remember.</p></div>
       </div>
       <div class="chap pre" style="--ic:7;--is:4;--tc:2;--ts:4;--iy:30px;--r:2.6deg;--al:flex-end; --grow:1.3;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><video muted loop playsinline autoplay preload="metadata" poster="assets/videos/kal-nib-poster.webp" aria-label="A hand pulling a flat nib across the paper to make a stroke"><source src="assets/videos/kal-nib.mp4" type="video/mp4"></video></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">04</span><h3>One pull of the nib</h3><p>The angle of the nib never changes. That one decision is what makes a stroke feel like part of a Hebrew letter.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-04.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:85px;top:-3px;--arot:-1.8deg"><span class="step__n">04</span><h3>One pull of the nib</h3><p>The angle of the nib never changes. That one decision is what makes a stroke feel like part of a Hebrew letter.</p></div>
       </div>
       <div class="chap pre" style="--ic:4;--is:3;--tc:8;--ts:4;--iy:0px;--r:-2.8deg;--al:flex-start;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-05.webp" alt="Dozens of fine parallel lines drawn across a page, in black and white" width="619" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">05</span><h3>Rhythm</h3><p>Lines side by side teach rhythm and spacing. The white between the strokes matters as much as the ink.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-05.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:87px;top:6px;--arot:0.6deg"><span class="step__n">05</span><h3>Rhythm</h3><p>Lines side by side teach rhythm and spacing. The white between the strokes matters as much as the ink.</p></div>
       </div>
       <div class="chap pre" style="--ic:6;--is:3;--tc:1;--ts:4;--iy:30px;--r:3deg;--al:flex-end;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-07.webp" alt="Curved brown strokes drawn on white paper beside a nib" width="619" height="1100"></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">06</span><h3>The first curves</h3><p>Curves arrive: the first hints of the turns that live inside every letter.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-06.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:98px;top:1px;--arot:-6.8deg"><span class="step__n">06</span><h3>The first curves</h3><p>Curves arrive: the first hints of the turns that live inside every letter.</p></div>
       </div>
       <div class="chap pre" style="--ic:2;--is:3;--tc:6;--ts:4;--iy:0px;--r:-3deg;--al:flex-start;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-08.webp" alt="Grey brush strokes in the shapes of Hebrew letters" width="619" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">07</span><h3>Almost letters</h3><p>The strokes start to lean toward each other, and shapes that almost look like letters begin to appear.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-07.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:86px;top:7px;--arot:-3.1deg"><span class="step__n">07</span><h3>Almost letters</h3><p>The strokes start to lean toward each other, and shapes that almost look like letters begin to appear.</p></div>
       </div>
       <div class="chap pre" style="--ic:8;--is:3;--tc:3;--ts:4;--iy:20px;--r:2.2deg;--al:flex-end;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-09.webp" alt="Brown ink Hebrew letters on a sheet, with a cup beside it" width="619" height="1100"></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">08</span><h3>A word emerges</h3><p>Brown ink on a big sheet, and for the first time the marks read as writing.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-08.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:92px;top:-1px;--arot:3.7deg"><span class="step__n">08</span><h3>A word emerges</h3><p>Brown ink on a big sheet, and for the first time the marks read as writing.</p></div>
       </div>
       <div class="chap pre" style="--ic:4;--is:3;--tc:8;--ts:4;--iy:0px;--r:-2.4deg;--al:flex-start;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-10.webp" alt="A screen showing the full Hebrew alphabet, in black and white" width="619" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">09</span><h3>The alphabet as a map</h3><p>The whole alphabet up on the screen: every letter to learn from, and then to argue with.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-09.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:82px;top:-2px;--arot:1.7deg"><span class="step__n">09</span><h3>The alphabet as a map</h3><p>The whole alphabet up on the screen: every letter to learn from, and then to argue with.</p></div>
       </div>
       <div class="chap pre" style="--ic:7;--is:3;--tc:2;--ts:4;--iy:30px;--r:2.8deg;--al:flex-end;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-11.webp" alt="A crowded work table with ink jars, brushes and sheets of Hebrew letters" width="619" height="1100"></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">10</span><h3>Practice is messy</h3><p>Ink jars, brushes, sheets everywhere. Learning one letter takes a lot of paper.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-10.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:94px;top:-2px;--arot:-5.1deg"><span class="step__n">10</span><h3>Practice is messy</h3><p>Ink jars, brushes, sheets everywhere. Learning one letter takes a lot of paper.</p></div>
       </div>
       <div class="chap pre" style="--ic:2;--is:4;--tc:7;--ts:4;--iy:0px;--r:-2.6deg;--al:flex-start; --grow:1.3;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-12.webp" alt="A close-up of a sheet of Hebrew letters in bold black strokes" width="825" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">11</span><h3>The same letter, again</h3><p>A page of one letter, over and over. By the last row the stroke is calmer, and closer to the shape I see in my head.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-11.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:80px;top:0px;--arot:3.8deg"><span class="step__n">11</span><h3>The same letter, again</h3><p>A page of one letter, over and over. By the last row the stroke is calmer, and closer to the shape I see in my head.</p></div>
       </div>
       <div class="chap pre" style="--ic:8;--is:3;--tc:3;--ts:4;--iy:30px;--r:3.2deg;--al:flex-end;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-01.webp" alt="A vase of flowers on a table in front of a yellow graffiti wall" width="619" height="1100"></span></figure>
-        <div class="step step--r"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">12</span><h3>A breather</h3><p>Between sheets, a pause: flowers, a loud yellow wall, and eyes that need a rest from black and white.</p></div>
+        <div class="step step--r"><img class="step__arrow" src="assets/projects/ink/arrow-12.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:85px;top:-1px;--arot:-2.9deg"><span class="step__n">12</span><h3>A breather</h3><p>Between sheets, a pause: flowers, a loud yellow wall, and eyes that need a rest from black and white.</p></div>
       </div>
       <div class="chap pre" style="--ic:3;--is:4;--tc:8;--ts:4;--iy:0px;--r:-2.4deg;--al:flex-start; --grow:1.3;">
         <figure class="shot" tabindex="0"><span class="shot__frame"><img loading="lazy" decoding="async" src="assets/projects/kal-me.webp" alt="Yael sipping orange juice through a straw, with a sheet of large Hebrew letters in front of her" width="761" height="1100"></span></figure>
-        <div class="step step--l"><svg class="step__arrow" viewBox="0 0 80 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M76 8C50 0 22 8 9 36M9 36L8 18M9 36L25 28"/></svg><span class="step__n">13</span><h3>And a sip of juice</h3><p>Somewhere between the ink and the letters, I stop for a drink. The page is still right there.</p></div>
+        <div class="step step--l"><img class="step__arrow" src="assets/projects/ink/arrow-13.webp" alt="" aria-hidden="true" width="336" decoding="async" style="width:86px;top:11px;--arot:5.3deg"><span class="step__n">13</span><h3>And a sip of juice</h3><p>Somewhere between the ink and the letters, I stop for a drink. The page is still right there.</p></div>
       </div>
     </div>
   </section>
@@ -334,6 +373,21 @@
         }, { threshold: .35, rootMargin: '0px 0px -6% 0px' });
         writeEls.forEach(function (el) { if (!el.closest('.chap')) wio.observe(el); });
       }
+
+
+      // the photo is "thrown" onto the table; stains appear as the page is scrolled
+      var toss = document.getElementById('toss');
+      var stains = [].slice.call(document.querySelectorAll('.stain'));
+      if (toss) {
+        if (reduce) { toss.classList.remove('pre'); toss.classList.add('in'); }
+        else { setTimeout(function () { toss.classList.remove('pre'); toss.classList.add('in'); }, 350); }
+      }
+      if ('IntersectionObserver' in window && !reduce) {
+        var sio = new IntersectionObserver(function (en) {
+          en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); sio.unobserve(e.target); } });
+        }, { threshold: .05 });
+        stains.forEach(function (st) { if (st.classList.contains('pre')) sio.observe(st); });
+      } else { stains.forEach(function (st) { st.classList.remove('pre'); }); }
 
       var touch = window.matchMedia && matchMedia('(hover: none)').matches;
       if (touch) {
