@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://yael-swimmer.github.io/yael-portfolio/og-image.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root {
       --fuchsia: #E6007E;
@@ -177,16 +177,12 @@
     @keyframes aiSpin { to { --ai-spin: 360deg; } }
     @keyframes aiBlink { 50% { opacity: 0; } }
     @keyframes aiPulse { 0% { box-shadow: 0 0 0 0 rgba(42,10,30,.45); } 100% { box-shadow: 0 0 0 12px rgba(42,10,30,0); } }
-    @keyframes aiGlint { 0%, 70% { opacity: 0; } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
     .ai-wrap { position: relative; width: min(100%, 300px); }
     .about__photo .ph--morph { opacity: 0; image-rendering: pixelated; image-rendering: crisp-edges; }
     .about__photo .ph--pixel { opacity: 0; filter: blur(14px) saturate(1.4); transition: opacity .7s ease, filter .9s ease; }
     .about__photo.is-morph .ph--morph { opacity: 1; }
     .about__photo.is-pixel .ph--pixel { opacity: 1; filter: none; }
     .about__photo.is-pixel .ph--bw, .about__photo.is-pixel .ph--color { opacity: 0; }
-    .about__photo .ai-gwrap { position: absolute; inset: 0; pointer-events: none; }
-    .ai-glint { position: absolute; left: 44%; top: 38%; width: 15%; aspect-ratio: 1; opacity: 0; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; }
-    .about__photo.is-glasses .ai-glint { animation: aiGlint 1.6s .2s ease-out both; }
     .ai-shimmer { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; transition: opacity .4s; background: conic-gradient(from var(--ai-spin), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #ffec27, #bc82f3); }
     .about__photo.is-making .ai-shimmer { opacity: .95; animation: aiSpin 1.6s linear infinite; }
     @keyframes aiRibA { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
@@ -221,12 +217,12 @@
     .ai-wrap.is-ready ~ .ai-bar .ai-send { animation: aiPulse 1.8s ease-out infinite; }
     .ai-reply { margin-top: 20px; display: grid; gap: 12px; justify-items: start; }
     .ai-reply[hidden] { display: none; }
-    .ai-status { font: 400 10px/1.7 'Press Start 2P', ui-monospace, monospace; letter-spacing: .02em; color: #fff; }
+    .ai-status { font: 600 11px/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
     .ai-status::after { content: "_"; animation: aiBlink 1s steps(1) infinite; }
     .ai-back { border: 0; background: none; color: #fff; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; opacity: .9; }
     .ai-back[hidden] { display: none; }
     @media (max-width: 800px) { .ai-wrap { width: min(70%, 230px); } .ai-wrap .about__photo { width: 100%; } .ai-orb { width: 48px; height: 48px; right: -10px; } .ai-orb svg { width: 20px; height: 20px; } .ai-bar { width: min(100%, 340px); } }
-    @media (prefers-reduced-motion: reduce) { .about__photo.is-making { transform: none; } .ai-bar::before, .ai-bar::after, .ai-orb__rib, .ai-label, .ai-caret, .ai-status::after, .ai-wrap.is-ready .ai-orb, .ai-wrap.is-ready ~ .ai-bar .ai-send, .ai-wrap.is-busy .ai-orb, .ai-halo, .ai-scan { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .about__photo.is-making { transform: none; } .ai-bar::before, .ai-bar::after, .ai-orb__rib, .ai-label, .ai-caret, .ai-status::after, .ai-wrap.is-ready .ai-orb, .ai-wrap.is-ready ~ .ai-bar .ai-send, .ai-wrap.is-busy .ai-orb, .ai-halo, .ai-scan, .ai-waves, .ai-grid, .ai-typing i { animation: none !important; } }
     @keyframes aiScan { from { top: -26%; } to { top: 104%; } }
     @keyframes aiFlash { 0% { opacity: .95; } 100% { opacity: 0; } }
     @keyframes aiThink { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
@@ -243,6 +239,25 @@
     .ai-wrap.is-busy .ai-orb { animation: aiThink .9s ease-in-out infinite; }
     .ai-wrap.is-busy .ai-orb__rib--a { animation-duration: 1.1s; } .ai-wrap.is-busy .ai-orb__rib--b { animation-duration: 1.5s; } .ai-wrap.is-busy .ai-orb__rib--c { animation-duration: 2s; }
     .ai-px { position: absolute; z-index: 4; left: 50%; top: 50%; width: 9px; height: 9px; pointer-events: none; image-rendering: pixelated; }
+    @keyframes aiWave { from { transform: translateX(0); } to { transform: translateX(50%); } }
+    @keyframes aiGridMove { from { background-position: 0 0, 0 0; } to { background-position: 0 28px, 28px 0; } }
+    @keyframes aiDot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+    @keyframes aiLineIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    .ai-grid { position: absolute; inset: 0; opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity .5s; background: repeating-linear-gradient(0deg, rgba(0,240,255,.35) 0 1px, transparent 1px 14px), repeating-linear-gradient(90deg, rgba(255,0,190,.3) 0 1px, transparent 1px 14px); -webkit-mask: radial-gradient(circle at 50% 50%, #000 20%, transparent 78%); mask: radial-gradient(circle at 50% 50%, #000 20%, transparent 78%); }
+    .about__photo.is-making .ai-grid, .about__photo.is-morph .ai-grid { opacity: .9; animation: aiGridMove 1.4s linear infinite; }
+    .ai-waves { position: absolute; left: 0; width: 200%; top: 28%; height: 44%; opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity .4s; }
+    .about__photo.is-making .ai-waves, .about__photo.is-morph .ai-waves { opacity: 1; animation: aiWave 1.5s linear infinite; }
+    .ai-waves path { stroke-width: 1.6; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 3px currentColor); }
+    .ai-waves .w1 { stroke: #ff4fd8; } .ai-waves .w2 { stroke: #37e6ff; stroke-width: 1.2; opacity: .9; } .ai-waves .w3 { stroke: #b9ff6a; stroke-width: 1; opacity: .75; }
+    .ai-pct { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); padding: 5px 11px; border-radius: 999px; background: rgba(8,4,24,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #9ff; font: 600 10px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .1em; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .about__photo.is-making .ai-pct, .about__photo.is-morph .ai-pct { opacity: 1; }
+    .ai-typing { display: inline-flex; gap: 5px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: rgba(255,255,255,.18); }
+    .ai-typing[hidden] { display: none; }
+    .ai-typing i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: aiDot 1s ease-in-out infinite; } .ai-typing i:nth-child(2) { animation-delay: .15s; } .ai-typing i:nth-child(3) { animation-delay: .3s; }
+    .ai-log { display: grid; gap: 6px; font: 500 12px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; color: rgba(255,255,255,.92); }
+    .ai-line { animation: aiLineIn .35s ease-out both; }
+    .ai-line b { display: inline-block; width: 1.3em; color: #b9ff6a; font-weight: 700; }
+    .ai-line.is-active b { color: #37e6ff; }
     .ai-bubble { align-self: end; justify-self: end; max-width: 92%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: rgba(255,255,255,.95); color: #2A0A1E; font-size: 14px; line-height: 1.35; box-shadow: 0 12px 24px -12px rgba(42,10,30,.6); animation: aiBubbleIn .5s cubic-bezier(.3, 1.4, .5, 1) both; }
     .ai-bubble:empty { display: none; }
     .ai-reply { width: min(100%, 340px); }
@@ -763,16 +778,16 @@ try {
           <div class="about__photo-col">
             <div class="ai-wrap" id="aiWrap">
               <span class="ai-halo" aria-hidden="true"></span>
-              <div class="about__photo" id="aboutPhoto"><img class="ph ph--bw" src="assets/images/yael-bw.webp?v=2" alt="Yael Swimmer" decoding="async"><img class="ph ph--color" src="assets/images/yael-color.webp?v=2" alt="" aria-hidden="true" decoding="async"><canvas class="ph ph--morph" id="aiCanvas" width="300" height="300" aria-hidden="true"></canvas><img class="ph ph--pixel" src="assets/images/yael-ai.webp?v=1" alt="Yael as a pixel-art video game designer, with pixel sunglasses" width="800" height="800" decoding="async" loading="lazy"><div class="ph ai-gwrap" aria-hidden="true"><span class="ai-glint"></span></div><span class="ai-shimmer" aria-hidden="true"></span><span class="ai-scan" aria-hidden="true"></span><span class="ai-flash" aria-hidden="true"></span></div>
+              <div class="about__photo" id="aboutPhoto"><img class="ph ph--bw" src="assets/images/yael-bw.webp?v=2" alt="Yael Swimmer" decoding="async"><img class="ph ph--color" src="assets/images/yael-color.webp?v=2" alt="" aria-hidden="true" decoding="async"><canvas class="ph ph--morph" id="aiCanvas" width="300" height="300" aria-hidden="true"></canvas><img class="ph ph--pixel" src="assets/images/yael-ai.webp?v=2" alt="AI Yael: a cool futuristic avatar of Yael the designer in a colorful, buzzing studio" width="800" height="800" decoding="async" loading="lazy"><span class="ai-grid" aria-hidden="true"></span><svg class="ai-waves" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-linecap="round"><path class="w1" d="M-200 50 Q-175 14 -150 50 T-100 50 T-50 50 T0 50 T50 50 T100 50 T150 50 T200 50"/><path class="w2" d="M-200 56 Q-180 28 -160 56 T-120 56 T-80 56 T-40 56 T0 56 T40 56 T80 56 T120 56 T160 56 T200 56"/><path class="w3" d="M-200 44 Q-170 72 -140 44 T-80 44 T-20 44 T40 44 T100 44 T160 44 T220 44"/></g></svg><span class="ai-pct" id="aiPct" aria-hidden="true"></span><span class="ai-shimmer" aria-hidden="true"></span><span class="ai-scan" aria-hidden="true"></span><span class="ai-flash" aria-hidden="true"></span></div>
               <span class="ai-label" aria-hidden="true">Ask AI</span>
-              <button class="ai-orb" id="aiOrb" type="button" aria-label="AI: turn Yael into a pixel-art game designer"><span class="ai-orb__rib ai-orb__rib--a"></span><span class="ai-orb__rib ai-orb__rib--b"></span><span class="ai-orb__rib ai-orb__rib--c"></span><span class="ai-orb__gloss"></span></button>
+              <button class="ai-orb" id="aiOrb" type="button" aria-label="AI: turn Yael the designer into AI-tech Yael"><span class="ai-orb__rib ai-orb__rib--a"></span><span class="ai-orb__rib ai-orb__rib--b"></span><span class="ai-orb__rib ai-orb__rib--c"></span><span class="ai-orb__gloss"></span></button>
             </div>
-            <button class="ai-bar" id="aiBar" type="button" aria-label="AI prompt: Turn me into Yael, the pixel-art video game designer. Click to send.">
+            <button class="ai-bar" id="aiBar" type="button" aria-label="AI prompt: Turn Yael the designer into Yael the AI-tech designer, a cool avatar in a vibrant, buzzing studio. Click to send.">
               <svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bc82f3"/><stop offset=".5" stop-color="#ff6778"/><stop offset="1" stop-color="#ffba71"/></linearGradient></defs><path d="M12 2.5c.9 5.2 4.3 8.6 9.5 9.5-5.2.9-8.6 4.3-9.5 9.5-.9-5.2-4.3-8.6-9.5-9.5 5.2-.9 8.6-4.3 9.5-9.5z" fill="url(#aiGrad)"/></svg>
               <span class="ai-field"><span class="ai-text" id="aiText"></span><span class="ai-caret" aria-hidden="true"></span><span class="ai-ph">Ask AI anything…</span></span>
               <span class="ai-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </button>
-            <div class="ai-reply" id="aiReply" aria-live="polite" hidden><div class="ai-bubble" id="aiBubble"></div><span class="ai-status" id="aiStatus"></span><button class="ai-back" id="aiBack" type="button" hidden>Back to real me</button></div>
+            <div class="ai-reply" id="aiReply" aria-live="polite" hidden><div class="ai-bubble" id="aiBubble"></div><div class="ai-typing" id="aiTyping" hidden><i></i><i></i><i></i></div><div class="ai-log" id="aiLog"></div><span class="ai-status" id="aiStatus"></span><button class="ai-back" id="aiBack" type="button" hidden>Back to real me</button></div>
             <button class="ai-sound" id="aiSound" type="button" aria-pressed="true" aria-label="Sound effects: on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="ai-sound__w" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Sound on</span></button>
             <div class="about__quick reveal">
               <div><small>Email</small><a href="mailto:yaelyaels@gmail.com">yaelyaels@gmail.com</a></div>
@@ -1158,21 +1173,22 @@ try {
         }
       })();
 
-      /* AI prompt on the photo (a scripted effect, no real AI call): types the prompt; on click the photo scans, pixelates and turns into pixel-art Yael with pixel sunglasses, with synthesised 8-bit sound effects */
+      /* AI prompt on the photo (a scripted effect, no real AI call): types the prompt; on click a chat "prepares" the picture while a neon tech-wave scans the photo, then it reveals AI Yael. Sounds are synthesised in the browser. */
       (function () {
         var wrap = document.getElementById('aiWrap'), bar = document.getElementById('aiBar'), orb = document.getElementById('aiOrb'),
             textEl = document.getElementById('aiText'), reply = document.getElementById('aiReply'), statusEl = document.getElementById('aiStatus'),
-            bubble = document.getElementById('aiBubble'), back = document.getElementById('aiBack'), cv = document.getElementById('aiCanvas'),
-            soundBtn = document.getElementById('aiSound'), phEl = bar && bar.querySelector('.ai-ph');
+            bubble = document.getElementById('aiBubble'), typing = document.getElementById('aiTyping'), logEl = document.getElementById('aiLog'), pct = document.getElementById('aiPct'),
+            back = document.getElementById('aiBack'), cv = document.getElementById('aiCanvas'), soundBtn = document.getElementById('aiSound'), phEl = bar && bar.querySelector('.ai-ph');
         if (!photo || !wrap || !bar || !cv) return;
-        var PROMPT = 'Turn me into Yael, the pixel-art video game designer', STEPS = ['Thinking', 'Painting pixels', 'Equipping a game controller', 'Rendering in 8-bit'];
+        var PROMPT = 'Turn Yael the designer into Yael the AI-tech designer: a cool avatar in a vibrant, buzzing studio';
+        var LOG = ['Reading the prompt', 'Mixing neon colors', 'Building the buzzing studio', 'Rendering the avatar'];
         var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         var colorImg = photo.querySelector('.ph--color'), finalImg = photo.querySelector('.ph--pixel'); if (finalImg) finalImg.loading = 'eager';
-        var state = 'idle', typeTimer = 0, stepTimer = 0, timers = [];
+        var state = 'idle', typeTimer = 0, raf = 0, tickTimer = 0, timers = [];
         function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
         function setText(t) { textEl.textContent = t; bar.classList.toggle('has-text', !!t); }
 
-        /* ---- sound: all synthesised in the browser, only after a click (browsers block sound before that) ---- */
+        /* ---- sound: synthesised, only after a click (browsers block it before that) ---- */
         var soundOn = true; try { soundOn = localStorage.getItem('ys-ai-sound') !== 'off'; } catch (e) {}
         var actx = null, master = null, noiseBuf = null;
         function ac() {
@@ -1185,13 +1201,13 @@ try {
           if (actx.state === 'suspended') actx.resume();
           return actx;
         }
-        function tone(type, f0, f1, t, dur, vol) {                                   /* one voice: pitch glide + soft envelope */
+        function tone(type, f0, f1, t, dur, vol, atk) {
           var c = ac(); if (!c) return; var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + t;
           o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t0 + dur * .8);
-          g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+          g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + (atk || .012)); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
           o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + .05);
         }
-        function noise(t, dur, f0, f1, vol, q) {                                     /* filtered noise sweep (whoosh / tick) */
+        function noise(t, dur, f0, f1, vol, q) {
           var c = ac(); if (!c) return;
           if (!noiseBuf) { noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate); var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
           var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t0 = c.currentTime + t;
@@ -1203,19 +1219,24 @@ try {
           send: function () { noise(0, .38, 500, 4200, .5, .9); tone('sine', 440, 880, 0, .22, .35); tone('sine', 660, 1320, .05, .26, .22); },
           tick: function () { noise(0, .03, 2600, 3200, .5, 2.2); },
           think: function () { tone('sine', 523.25, 523.25, 0, .35, .12); tone('sine', 783.99, 783.99, .06, .35, .08); },
-          blip: function (i) { var f = [988, 831, 698, 587, 494, 415, 349][i % 7]; tone('square', f, f, 0, .09, .12); },
-          unblip: function (i) { var f = [349, 440, 554, 698][i % 4]; tone('square', f, f, 0, .08, .1); },
-          fanfare: function () {
-            var n = [523.25, 659.25, 783.99, 1046.5, 1318.5]; n.forEach(function (f, i) { tone('square', f, f, i * .075, .16, .13); tone('triangle', f / 2, f / 2, i * .075, .2, .1); });
-            tone('sine', 2093, 2093, .42, .9, .16); tone('sine', 3136, 3136, .46, .8, .08); tone('sine', 130.8, 65.4, 0, .4, .3);
+          data: function () { var f = 1800 + Math.random() * 2600; tone('square', f, f * 1.05, 0, .035, .05); },
+          wave: function (dur) {                                                      /* a rising synth sweep while the picture is made */
+            var c = ac(); if (!c) return; var t0 = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+            o.type = 'sawtooth'; o2.type = 'square'; o.frequency.setValueAtTime(70, t0); o.frequency.exponentialRampToValueAtTime(560, t0 + dur); o2.frequency.setValueAtTime(35, t0); o2.frequency.exponentialRampToValueAtTime(280, t0 + dur);
+            f.type = 'lowpass'; f.Q.value = 5; f.frequency.setValueAtTime(220, t0); f.frequency.exponentialRampToValueAtTime(5200, t0 + dur);
+            g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.09, t0 + .3); g.gain.setValueAtTime(.09, t0 + dur - .15); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .1);
+            o.connect(f); o2.connect(f); f.connect(g); g.connect(master); o.start(t0); o2.start(t0); o.stop(t0 + dur + .2); o2.stop(t0 + dur + .2);
           },
-          glint: function () { tone('sine', 2637, 2637, 0, .5, .12); tone('sine', 3951, 3951, .04, .5, .07); },
+          arrive: function () {
+            [392, 493.88, 587.33, 739.99].forEach(function (f, i) { tone('triangle', f, f, i * .035, 1.5, .12, .09); tone('sine', f * 2, f * 2, i * .035, 1.2, .05, .09); });
+            tone('sine', 2093, 2093, .12, .9, .12); tone('sine', 2793, 2793, .2, .8, .08); tone('sine', 3520, 3520, .28, .7, .05); noise(0, .45, 6000, 900, .22, .7);
+          },
           back: function () { tone('triangle', 784, 392, 0, .3, .16); tone('sine', 523, 262, .06, .35, .1); noise(0, .3, 3000, 500, .25, .8); }
         };
         function play(name, a) { try { sfx[name](a); } catch (e) {} }
         function paintSound() { soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false'); soundBtn.setAttribute('aria-label', 'Sound effects: ' + (soundOn ? 'on' : 'off')); soundBtn.querySelector('span').textContent = soundOn ? 'Sound on' : 'Sound off'; }
         paintSound();
-        soundBtn.addEventListener('click', function () { soundOn = !soundOn; try { localStorage.setItem('ys-ai-sound', soundOn ? 'on' : 'off'); } catch (e) {} paintSound(); if (soundOn) { play('tick'); } });
+        soundBtn.addEventListener('click', function () { soundOn = !soundOn; try { localStorage.setItem('ys-ai-sound', soundOn ? 'on' : 'off'); } catch (e) {} paintSound(); if (soundOn) play('tick'); });
 
         /* ---- typing the prompt ---- */
         function startTyping() {
@@ -1225,70 +1246,91 @@ try {
           typeTimer = setInterval(function () {
             i++; setText(PROMPT.slice(0, i)); if (actx && soundOn && i % 2) play('tick');
             if (i >= PROMPT.length) { clearInterval(typeTimer); state = 'idle'; wrap.classList.add('is-ready'); }
-          }, 42);
+          }, 34);
         }
         if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); later(startTyping, 700); } }, { threshold: .6 });
           io.observe(bar);
         } else startTyping();
 
-        /* ---- canvas pixelation of the colour photo ---- */
-        function draw(n) {
-          var w = cv.width, h = cv.height, ctx = cv.getContext('2d'), tmp = draw.t || (draw.t = document.createElement('canvas'));
-          tmp.width = tmp.height = n; var tc = tmp.getContext('2d'); tc.imageSmoothingEnabled = true; tc.drawImage(colorImg, 0, 0, n, n);
-          ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, w, h); ctx.drawImage(tmp, 0, 0, w, h);
-        }
+        /* ---- the picture being "generated": a wavy, neon-washed, low-res → sharp reveal drawn on a canvas ---- */
         function sizeCanvas() { var d = Math.min(window.devicePixelRatio || 1, 2), r = photo.getBoundingClientRect(); cv.width = cv.height = Math.max(200, Math.round(r.width * d)); }
-        function pixelate(list, gap, snd, done) {
-          if (still || !colorImg || !colorImg.complete) { done(); return; }
-          sizeCanvas(); photo.classList.add('is-morph'); var k = 0;
-          (function next() { if (k >= list.length) { done(); return; } draw(list[k]); play(snd, k); k++; later(next, gap); })();
+        function frame(p, ph) {
+          var w = cv.width, h = cv.height, ctx = cv.getContext('2d'), tmp = frame.t || (frame.t = document.createElement('canvas'));
+          var e = p * p * (3 - 2 * p), n = 26, s = Math.max(8, Math.round(8 + (Math.min(w, 512) - 8) * Math.pow(e, 2.2)));
+          tmp.width = tmp.height = s; var tc = tmp.getContext('2d'); tc.imageSmoothingEnabled = true; tc.drawImage(colorImg, 0, 0, s, s); tc.globalAlpha = e; tc.drawImage(finalImg, 0, 0, s, s); tc.globalAlpha = 1;
+          ctx.clearRect(0, 0, w, h); ctx.imageSmoothingEnabled = true;
+          var amp = w * .075 * (1 - e) * (.65 + .35 * Math.sin(ph * .9)), sh = h / n;
+          for (var i = 0; i < n; i++) ctx.drawImage(tmp, 0, i * s / n, s, s / n + .5, Math.sin(ph + i * .62) * amp, i * sh, w, sh + 1);
+          ctx.globalCompositeOperation = 'screen';
+          var gr = ctx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, 'rgba(255,0,170,' + (.55 * (1 - e)).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(0,220,255,' + (.5 * (1 - e)).toFixed(3) + ')');
+          ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'source-over';
         }
-        function burst() {                                                              /* a handful of 8-bit confetti squares */
+        function generate(dur, reverse, done, label) {
+          if (still || !colorImg || !colorImg.complete || !finalImg || !finalImg.complete) { done(); return; }
+          sizeCanvas(); photo.classList.add('is-morph'); var t0 = performance.now(); cancelAnimationFrame(raf);
+          (function step(now) {
+            var k = Math.min(1, (now - t0) / dur), p = reverse ? 1 - k : k; frame(p, (now - t0) / 95);
+            pct.textContent = (label || 'RENDERING') + ' ' + String(Math.round(p * 100)).padStart(2, '0') + '%';
+            if (k < 1) raf = requestAnimationFrame(step); else done();
+          })(t0);
+        }
+        function burst() {
           if (still || !wrap.animate) return;
-          var cols = ['#ffec27', '#ff004d', '#29adff', '#00e436', '#fff1e8', '#E6007E', '#ffa300'], r = photo.getBoundingClientRect(), w0 = wrap.getBoundingClientRect(), cx = r.left - w0.left + r.width / 2, cy = r.top - w0.top + r.height / 2;
-          for (var i = 0; i < 22; i++) {
+          var cols = ['#ff4fa8', '#37e6ff', '#bc82f3', '#b9ff6a', '#ffec27', '#ffffff'], r = photo.getBoundingClientRect(), w0 = wrap.getBoundingClientRect(), cx = r.left - w0.left + r.width / 2, cy = r.top - w0.top + r.height / 2;
+          for (var i = 0; i < 26; i++) {
             var el = document.createElement('i'); el.className = 'ai-px'; el.style.background = cols[i % cols.length]; el.style.left = cx + 'px'; el.style.top = cy + 'px';
-            var a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 130, sz = (4 + Math.floor(Math.random() * 3)) * 2; el.style.width = el.style.height = sz + 'px';
+            var a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 140, sz = 4 + Math.floor(Math.random() * 5); el.style.width = el.style.height = sz + 'px'; if (i % 3 === 0) el.style.borderRadius = '50%';
             wrap.appendChild(el);
-            el.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * d - sz / 2) + 'px,' + (Math.sin(a) * d - sz / 2 + 40) + 'px) scale(.6) rotate(' + (Math.random() * 180) + 'deg)', opacity: 0 }], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = (function (n) { return function () { n.remove(); }; })(el);
+            el.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * d) + 'px,' + (Math.sin(a) * d + 30) + 'px) scale(.4)', opacity: 0 }], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = (function (n) { return function () { n.remove(); }; })(el);
           }
+        }
+        function addLine(text) {                                                         /* a chat-log line; the previous one is ticked off */
+          var prev = logEl.lastElementChild; if (prev) { prev.classList.remove('is-active'); prev.firstChild.textContent = '✓'; prev.lastChild.textContent = prev.lastChild.textContent.replace('…', ''); }
+          var d = document.createElement('div'); d.className = 'ai-line is-active'; d.innerHTML = '<b>▸</b><span></span>'; d.lastChild.textContent = text + '…'; logEl.appendChild(d); play('think');
         }
 
         /* ---- the main sequence ---- */
+        var GEN = 3400;
         function run() {
           if (state === 'busy' || state === 'done') return;
-          clearInterval(typeTimer); setText(PROMPT); state = 'busy';
-          play('send');
+          clearInterval(typeTimer); setText(PROMPT); state = 'busy'; play('send');
           bar.classList.add('is-busy'); wrap.classList.remove('is-ready'); wrap.classList.add('is-busy'); photo.classList.add('is-making');
-          reply.hidden = false; back.hidden = true; bubble.textContent = PROMPT; bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
-          later(function () { setText(''); if (phEl) phEl.textContent = 'Generating…'; }, 450);
-          var n = 0; statusEl.textContent = STEPS[0] + '…';
-          stepTimer = setInterval(function () { n = (n + 1) % STEPS.length; statusEl.textContent = STEPS[n] + '…'; play('think'); }, 700);
+          reply.hidden = false; back.hidden = true; statusEl.textContent = ''; logEl.textContent = ''; typing.hidden = true;
+          bubble.textContent = PROMPT; bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
+          pct.textContent = 'THINKING 00%';
+          later(function () { setText(''); if (phEl) phEl.textContent = 'Generating…'; typing.hidden = false; }, 450);
+          later(function () { typing.hidden = true; addLine(LOG[0]); }, 1100);
+          later(function () { addLine(LOG[1]); }, 1800);
           later(function () {
-            pixelate([320, 200, 140, 96, 64, 44, 32], 220, 'blip', function () {
+            addLine(LOG[2]); play('wave', GEN / 1000);
+            tickTimer = setInterval(function () { play('data'); }, 140);
+            generate(GEN, false, function () {
+              clearInterval(tickTimer);
               later(function () {
-                clearInterval(stepTimer); photo.classList.remove('is-making'); wrap.classList.remove('is-busy'); wrap.classList.add('is-celebrate');
-                photo.classList.add('is-flash'); photo.classList.add('is-pixel'); play('fanfare'); burst();
-                later(function () { photo.classList.remove('is-morph'); photo.classList.remove('is-flash'); }, 700);
-                later(function () { photo.classList.add('is-glasses'); }, 650);
-                later(function () { play('glint'); }, 850);
-                later(function () { statusEl.textContent = 'LEVEL 99 UNLOCKED: GAME DESIGNER'; back.hidden = false; state = 'done'; bar.classList.remove('is-busy'); bar.classList.add('is-done'); }, 1300);
-              }, 160);
+                photo.classList.remove('is-making'); wrap.classList.remove('is-busy'); wrap.classList.add('is-celebrate');
+                photo.classList.add('is-flash'); photo.classList.add('is-pixel'); play('arrive'); burst();
+                var last = logEl.lastElementChild; if (last) { last.classList.remove('is-active'); last.firstChild.textContent = '✓'; last.lastChild.textContent = last.lastChild.textContent.replace('…', ''); }
+                later(function () { photo.classList.remove('is-morph'); photo.classList.remove('is-flash'); }, 650);
+                later(function () { statusEl.textContent = 'AI Yael is online'; back.hidden = false; state = 'done'; bar.classList.remove('is-busy'); bar.classList.add('is-done'); }, 900);
+              }, 120);
             });
-          }, still ? 0 : 1100);
+            later(function () { addLine(LOG[3]); }, 1500);
+          }, still ? 0 : 2500);
+          if (still) later(function () { addLine(LOG[3]); }, 100);
         }
         function revert() {
           if (state !== 'done') return;
           timers.forEach(clearTimeout); timers = []; state = 'busy'; play('back');
-          photo.classList.remove('is-glasses'); wrap.classList.remove('is-celebrate'); back.hidden = true; statusEl.textContent = 'Back to real life';
-          pixelate([44, 80, 140, 260], 140, 'unblip', function () {
+          wrap.classList.remove('is-celebrate'); back.hidden = true; statusEl.textContent = '';
+          photo.classList.add('is-morph'); photo.classList.remove('is-pixel');
+          generate(1100, true, function () {
             later(function () {
-              photo.classList.remove('is-pixel'); photo.classList.remove('is-morph'); reply.hidden = true; bubble.textContent = '';
+              photo.classList.remove('is-morph'); reply.hidden = true; bubble.textContent = ''; logEl.textContent = '';
               bar.classList.remove('is-done'); bar.classList.remove('is-busy'); if (phEl) phEl.textContent = 'Ask AI anything…'; setText(PROMPT);
               state = 'idle'; wrap.classList.add('is-ready');
-            }, 160);
-          });
+            }, 120);
+          }, 'RESTORING');
           if (still) photo.classList.remove('is-pixel');
         }
         bar.addEventListener('click', run);
