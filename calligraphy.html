@@ -30,37 +30,46 @@
     @media (max-width: 640px) { .container { padding: 0 1.25rem; } .hero { padding: 7rem 0 2rem; } .article h2 { font-size: 1.8rem; } .article .lead { font-size: 1.3rem; } }
 
     /* ───────── Calligraphy page ───────── */
-    .pg-calli { --ink-black: #16110E; --sepia: #8A5A2B; --parch: #F6EFE3; --parch-2: #EFE5D3; --he: 'Frank Ruhl Libre', 'Times New Roman', serif; background: var(--parch); }
+    .pg-calli { --ink-black: #16110E; --sepia: #8A5A2B; --parch: #F6EFE3; --parch-2: #EFE5D3; --he: 'Frank Ruhl Libre', 'Times New Roman', serif; background-color: var(--parch); background-image: url(assets/projects/paper-texture.webp); background-size: 640px 640px; --script: 'Instrument Serif', Georgia, serif; }
     .pg-calli .phero { background: var(--fuchsia); }
+    /* everything written in the flowing script of the word "Calligraphy" */
+    .pg-calli .hero__tag { font-family: var(--script); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.2rem; }
+    .pg-calli .phero .hero__title { font-family: var(--script); font-style: italic; font-weight: 400; letter-spacing: -.012em; font-size: clamp(3.6rem, 9vw, 7rem); line-height: .98; }
+    .pg-calli .phero .hero__title em { font-size: 1em; }
+    .pg-calli .phero .hero__sub { font-family: var(--script); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.3; max-width: 640px; }
+    .pg-calli .meta__item-value { font-family: var(--script); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: 1.65rem; line-height: 1.15; }
+    .pg-calli .article .lead { font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height: 1.2; }
+    .pg-calli .article h2 { font-family: var(--script); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: clamp(2.3rem, 5vw, 3.3rem); }
+    .pg-calli .article h2 em { font-size: 1em; }
+    .pg-calli .article p { font-family: var(--script); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.5rem); line-height: 1.42; }
+    .pg-calli .article p strong { font-weight: 400; color: var(--sepia); }
+    
+    /* words are written in one after another */
+    .w { display: inline-block; clip-path: inset(-25% 102% -25% -2%); transition: clip-path .6s cubic-bezier(.45, .05, .3, 1) var(--dl, 0s); }
+    .shown .w { clip-path: inset(-25% -4% -25% -2%); }
 
     .pg-calli .phero .hero__sub { margin-top: 1.4rem; }
-    .phero__wave { display: block; width: 100%; height: 38px; margin-top: 2.5rem; fill: var(--parch); position: relative; z-index: 1; }
+    .pg-calli .phero { padding-bottom: clamp(30px, 5vw, 56px); }
 
     /* main visual: Best */
     .pg-calli .visual { padding: 1rem 0 3rem; max-width: 470px; margin: -1rem auto 0; position: relative; z-index: 2; }
     .pg-calli .visual figure { margin: 0; position: relative; }
     .pg-calli .visual img { width: 100%; height: auto; display: block; border-radius: 6px; transform: rotate(-1.6deg); box-shadow: 0 40px 70px -30px rgba(22,17,14,.55); }
-    .pg-calli .visual figcaption { margin-top: 1rem; font-size: .92rem; line-height: 1.5; font-style: italic; color: var(--muted); text-align: center; }
+    .pg-calli .visual figcaption { margin-top: 1rem; font-family: var(--script); font-size: 1.25rem; line-height: 1.4; font-style: italic; color: var(--muted); text-align: center; }
     .pg-calli .visual::after { content: ""; position: absolute; width: 130px; height: 28px; left: 50%; top: -6px; margin-left: -65px; background: rgba(230,0,126,.22); transform: rotate(3deg); border-radius: 2px; }
 
     .pg-calli .article p { color: rgba(22,17,14,.88); }
-    .pg-calli .article p strong { color: var(--ink-black); }
-    .pg-calli .article h2 em { color: var(--sepia); }
+        .pg-calli .article h2 em { color: var(--sepia); }
     .pg-calli .meta__item-label { color: var(--sepia); }
     .pg-calli .meta { border-color: rgba(22,17,14,.15) !important; }
     .pg-calli .article .lead { color: var(--ink-black); }
 
-    /* flourish divider */
-    .flourish { display: block; width: min(300px, 70%); height: auto; margin: 2.2rem auto; color: var(--sepia); opacity: .85; }
-    .flourish path { stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2.2s cubic-bezier(.5,.1,.2,1); }
-    .flourish.in path { stroke-dashoffset: 0; }
-
     /* ───── the journey: scattered photos + a text with an arrow beside each ───── */
     .scatter { position: relative; padding: clamp(28px, 5vw, 60px) 0 clamp(30px, 5vw, 60px); overflow-x: clip; }
     .scatter__head { text-align: center; margin-bottom: clamp(30px, 6vw, 70px); }
-    .scatter__head h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 400; }
-    .scatter__head h2 em { font-family: var(--serif); font-style: italic; color: var(--sepia); font-size: 1.06em; letter-spacing: -.01em; }
-    .scatter__head p { margin-top: .6rem; font-size: 1rem; color: var(--muted); font-style: italic; }
+    .scatter__head h2 { font-family: var(--script); font-style: italic; font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -.012em; font-weight: 400; }
+    .scatter__head h2 em { color: var(--sepia); font-size: 1em; letter-spacing: -.012em; }
+    .scatter__head p { margin-top: .7rem; font-family: var(--script); font-size: 1.35rem; color: var(--muted); font-style: italic; }
     .story { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
     .chap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 14px; align-items: center; position: relative; }
     .chap + .chap { margin-top: -90px; }
@@ -79,9 +88,9 @@
     .step { position: relative; max-width: 400px; }
     .step--l { padding-left: 84px; }      /* text sits right of the photo, arrow points left */
     .step--r { padding-right: 84px; justify-self: end; text-align: left; } /* text sits left of the photo, arrow points right */
-    .step__n { display: block; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--sepia); margin-bottom: .15rem; }
-    .step h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.08; color: var(--ink-black); margin-bottom: .55rem; }
-    .step p { font-size: 1.02rem; line-height: 1.55; color: rgba(22,17,14,.8); }
+    .step__n { display: block; font-family: var(--script); font-style: italic; font-size: 1.4rem; color: var(--sepia); margin-bottom: .15rem; }
+    .step h3 { font-family: var(--script); font-style: italic; font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; color: var(--ink-black); margin-bottom: .5rem; }
+    .step p { font-family: var(--script); font-style: italic; font-size: 1.32rem; line-height: 1.38; color: rgba(22,17,14,.85); }
     .step__arrow { position: absolute; top: 4px; width: 70px; height: auto; color: var(--sepia); }
     .step--l .step__arrow { left: 0; }
     .step--r .step__arrow { right: 0; transform: scaleX(-1); }
@@ -103,6 +112,7 @@
       .chap.pre .shot { transform: translateY(40px) rotate(calc(var(--r, 0deg) * 1.4)) scale(.94); }
       .chap .step { width: 90%; padding: 0 !important; max-width: none; }
       .step--r { justify-self: auto; }
+      .step p { font-size: 1.25rem; }
       .step__arrow { position: static; display: block; width: 56px; margin: 0 0 6px 22px; transform: rotate(90deg); }
       .step--r .step__arrow { transform: scaleX(-1) rotate(90deg); margin: 0 22px 6px auto; }
     }
@@ -120,9 +130,9 @@
 
     .pg-calli .outcome { padding-top: clamp(24px, 4vw, 50px); }
     @media (prefers-reduced-motion: reduce) {
-      .flourish path { transition: none; stroke-dashoffset: 0; }
       .shot, .chap.revealing .shot, .step > *, .step__arrow path { transition: none; }
       .ink__stage img { transition: none !important; }
+      .w { clip-path: none; transition: none; }
     }
   </style>
   <link rel="stylesheet" href="css/pink.css?v=12">
@@ -141,7 +151,6 @@
       <h1 class="hero__title">Hebrew <em>Calligraphy</em></h1>
       <p class="hero__sub">A love of Hebrew letters, and of the way a single stroke gives each one its shape.</p>
     </div>
-    <svg class="phero__wave" viewBox="0 0 1440 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38V22C120 4 240 4 360 18s240 20 360 8 240-24 360-12 240 22 360 6V38z"/></svg>
   </header>
 
   <section class="visual container">
@@ -167,8 +176,34 @@
     <p>For me, calligraphy is the <strong>origin story of typography</strong>. Before there were fonts, there was a hand, a flat nib and a stroke. Writing a Hebrew letter slowly, by hand, shows how it is actually built: where the weight sits, how a corner turns, why the space inside a letter matters as much as the ink around it.</p>
     <p>I keep coming back to the <strong>form of the letter</strong>. Every Hebrew letter is a tiny piece of architecture, and the more I draw them, the more I see them everywhere: on signs, in books, in the type I choose for my own work.</p>
 
-    <svg class="flourish" viewBox="0 0 300 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 24c28-22 52 14 84-2s38-14 60-2 40 16 66 0 40-14 78 2"/></svg>
   </article>
+
+  <section class="ink pre" id="ink" aria-label="The word shkoyach, hand-lettered">
+    <p class="ink__note" lang="he" dir="rtl"><span class="ink__star">*</span>שכוייח = &quot;יישר כוחך&quot;<br>פירוש חופשי: &quot;וואלה, כל הכבוד, אחי!&quot;</p>
+    <div class="ink__stage" role="img" aria-label="The Hebrew word shkoyach hand-lettered three times in black ink with a flat nib">
+      <img decoding="async" src="assets/projects/shk/l01.webp" alt="" style="left:76.836%;top:9.33%;width:20.841%;--w:0.0s;--d:0.89s">
+      <img decoding="async" src="assets/projects/shk/l02.webp" alt="" style="left:59.385%;top:8.051%;width:14.689%;--w:0.27s;--d:0.73s">
+      <img decoding="async" src="assets/projects/shk/l03.webp" alt="" style="left:52.228%;top:7.148%;width:5.524%;--w:0.54s;--d:0.49s">
+      <img decoding="async" src="assets/projects/shk/l04.webp" alt="" style="left:44.947%;top:5.869%;width:5.838%;--w:0.81s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l05.webp" alt="" style="left:37.351%;top:3.988%;width:5.775%;--w:1.08s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l06.webp" alt="" style="left:17.389%;top:0.903%;width:16.384%;--w:1.35s;--d:0.78s">
+      <img decoding="async" src="assets/projects/shk/l07.webp" alt="" style="left:6.78%;top:0.075%;width:4.896%;--w:1.62s;--d:0.48s">
+      <img decoding="async" src="assets/projects/shk/l08.webp" alt="" style="left:77.589%;top:41.911%;width:22.222%;--w:2.19s;--d:0.93s">
+      <img decoding="async" src="assets/projects/shk/l09.webp" alt="" style="left:56.246%;top:40.632%;width:18.519%;--w:2.46s;--d:0.83s">
+      <img decoding="async" src="assets/projects/shk/l10.webp" alt="" style="left:51.915%;top:33.183%;width:5.775%;--w:2.73s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l11.webp" alt="" style="left:45.449%;top:39.729%;width:5.273%;--w:3.0s;--d:0.49s">
+      <img decoding="async" src="assets/projects/shk/l12.webp" alt="" style="left:38.481%;top:38.149%;width:5.838%;--w:3.27s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l13.webp" alt="" style="left:18.456%;top:35.214%;width:17.514%;--w:3.54s;--d:0.81s">
+      <img decoding="async" src="assets/projects/shk/l14.webp" alt="" style="left:8.475%;top:35.365%;width:5.775%;--w:3.81s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l15.webp" alt="" style="left:76.648%;top:75.019%;width:23.352%;--w:4.38s;--d:0.96s">
+      <img decoding="async" src="assets/projects/shk/l16.webp" alt="" style="left:54.112%;top:73.74%;width:18.079%;--w:4.65s;--d:0.82s">
+      <img decoding="async" src="assets/projects/shk/l17.webp" alt="" style="left:47.834%;top:72.912%;width:6.089%;--w:4.92s;--d:0.51s">
+      <img decoding="async" src="assets/projects/shk/l18.webp" alt="" style="left:40.741%;top:72.235%;width:5.587%;--w:5.19s;--d:0.5s">
+      <img decoding="async" src="assets/projects/shk/l19.webp" alt="" style="left:33.208%;top:70.429%;width:6.277%;--w:5.46s;--d:0.51s">
+      <img decoding="async" src="assets/projects/shk/l20.webp" alt="" style="left:11.551%;top:68.397%;width:17.64%;--w:5.73s;--d:0.81s">
+      <img decoding="async" src="assets/projects/shk/l21.webp" alt="" style="left:0.0%;top:67.419%;width:7.659%;--w:6.0s;--d:0.55s">
+    </div>
+  </section>
 
   <section class="scatter" aria-label="The journey of a letter, in photos">
     <div class="scatter__head container">
@@ -231,33 +266,6 @@
     </div>
   </section>
 
-  <section class="ink pre" id="ink" aria-label="The word shkoyach, hand-lettered">
-    <p class="ink__note" lang="he" dir="rtl"><span class="ink__star">*</span>שכוייח = &quot;יישר כוחך&quot;<br>פירוש חופשי: &quot;וואלה, כל הכבוד, אחי!&quot;</p>
-    <div class="ink__stage" role="img" aria-label="The Hebrew word shkoyach hand-lettered three times in black ink with a flat nib">
-      <img decoding="async" src="assets/projects/shk/l01.webp" alt="" style="left:76.836%;top:9.33%;width:20.841%;--w:0.0s;--d:0.89s">
-      <img decoding="async" src="assets/projects/shk/l02.webp" alt="" style="left:59.385%;top:8.051%;width:14.689%;--w:0.27s;--d:0.73s">
-      <img decoding="async" src="assets/projects/shk/l03.webp" alt="" style="left:52.228%;top:7.148%;width:5.524%;--w:0.54s;--d:0.49s">
-      <img decoding="async" src="assets/projects/shk/l04.webp" alt="" style="left:44.947%;top:5.869%;width:5.838%;--w:0.81s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l05.webp" alt="" style="left:37.351%;top:3.988%;width:5.775%;--w:1.08s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l06.webp" alt="" style="left:17.389%;top:0.903%;width:16.384%;--w:1.35s;--d:0.78s">
-      <img decoding="async" src="assets/projects/shk/l07.webp" alt="" style="left:6.78%;top:0.075%;width:4.896%;--w:1.62s;--d:0.48s">
-      <img decoding="async" src="assets/projects/shk/l08.webp" alt="" style="left:77.589%;top:41.911%;width:22.222%;--w:2.19s;--d:0.93s">
-      <img decoding="async" src="assets/projects/shk/l09.webp" alt="" style="left:56.246%;top:40.632%;width:18.519%;--w:2.46s;--d:0.83s">
-      <img decoding="async" src="assets/projects/shk/l10.webp" alt="" style="left:51.915%;top:33.183%;width:5.775%;--w:2.73s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l11.webp" alt="" style="left:45.449%;top:39.729%;width:5.273%;--w:3.0s;--d:0.49s">
-      <img decoding="async" src="assets/projects/shk/l12.webp" alt="" style="left:38.481%;top:38.149%;width:5.838%;--w:3.27s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l13.webp" alt="" style="left:18.456%;top:35.214%;width:17.514%;--w:3.54s;--d:0.81s">
-      <img decoding="async" src="assets/projects/shk/l14.webp" alt="" style="left:8.475%;top:35.365%;width:5.775%;--w:3.81s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l15.webp" alt="" style="left:76.648%;top:75.019%;width:23.352%;--w:4.38s;--d:0.96s">
-      <img decoding="async" src="assets/projects/shk/l16.webp" alt="" style="left:54.112%;top:73.74%;width:18.079%;--w:4.65s;--d:0.82s">
-      <img decoding="async" src="assets/projects/shk/l17.webp" alt="" style="left:47.834%;top:72.912%;width:6.089%;--w:4.92s;--d:0.51s">
-      <img decoding="async" src="assets/projects/shk/l18.webp" alt="" style="left:40.741%;top:72.235%;width:5.587%;--w:5.19s;--d:0.5s">
-      <img decoding="async" src="assets/projects/shk/l19.webp" alt="" style="left:33.208%;top:70.429%;width:6.277%;--w:5.46s;--d:0.51s">
-      <img decoding="async" src="assets/projects/shk/l20.webp" alt="" style="left:11.551%;top:68.397%;width:17.64%;--w:5.73s;--d:0.81s">
-      <img decoding="async" src="assets/projects/shk/l21.webp" alt="" style="left:0.0%;top:67.419%;width:7.659%;--w:6.0s;--d:0.55s">
-    </div>
-  </section>
-
   <section class="container outcome">
     <article class="article">
       <h2>What it <em>gave me</em></h2>
@@ -281,6 +289,7 @@
       var ink = document.getElementById('ink');
       function reveal(c) {
         c.classList.add('revealing'); c.classList.remove('pre');
+        setTimeout(function () { [].forEach.call(c.querySelectorAll('.step h3, .step p'), function (el, k) { setTimeout(function () { el.classList.add('shown'); }, k * 450); }); }, 650);
         setTimeout(function () { c.classList.remove('revealing'); }, 2800);
       }
       if ('IntersectionObserver' in window && !reduce) {
@@ -297,6 +306,35 @@
         }
       } else { chaps.forEach(function (c) { c.classList.remove('pre'); }); if (ink) ink.classList.remove('pre'); }
 
+
+      // words are "written" in one after another
+      var writeEls = [].slice.call(document.querySelectorAll('.phero .hero__title, .phero .hero__sub, .article .lead, .article h2, .article p, .step h3, .step p, .scatter__head h2, .scatter__head p'));
+      var canWrite = 'IntersectionObserver' in window && !reduce;
+      if (canWrite) {
+        writeEls.forEach(function (el) {
+          var n = 0;
+          (function walk(node) {
+            [].slice.call(node.childNodes).forEach(function (c) {
+              if (c.nodeType === 3) {
+                var frag = document.createDocumentFragment();
+                c.textContent.split(/(\s+)/).forEach(function (t) {
+                  if (!t) return;
+                  if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+                  var w = document.createElement('span'); w.className = 'w'; w.textContent = t; w.setAttribute('data-i', n++); frag.appendChild(w);
+                });
+                c.parentNode.replaceChild(frag, c);
+              } else if (c.nodeType === 1) { walk(c); }
+            });
+          })(el);
+          var gap = Math.min(0.07, 1.6 / Math.max(n, 1));
+          [].forEach.call(el.querySelectorAll('.w'), function (w) { w.style.setProperty('--dl', (w.getAttribute('data-i') * gap).toFixed(2) + 's'); });
+        });
+        var wio = new IntersectionObserver(function (en) {
+          en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('shown'); wio.unobserve(e.target); } });
+        }, { threshold: .35, rootMargin: '0px 0px -6% 0px' });
+        writeEls.forEach(function (el) { if (!el.closest('.chap')) wio.observe(el); });
+      }
+
       var touch = window.matchMedia && matchMedia('(hover: none)').matches;
       if (touch) {
         shots.forEach(function (s) {
@@ -310,16 +348,6 @@
         document.addEventListener('click', function () { shots.forEach(function (o) { o.classList.remove('is-up'); }); });
       }
 
-      // flourish
-      var fl = document.querySelector('.flourish');
-      if (fl) {
-        if ('IntersectionObserver' in window) {
-          var o2 = new IntersectionObserver(function (en) {
-            en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o2.unobserve(e.target); } });
-          }, { threshold: .35 });
-          o2.observe(fl);
-        } else { fl.classList.add('in'); }
-      }
     })();
   </script>
 </body>
