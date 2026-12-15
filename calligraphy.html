@@ -346,7 +346,7 @@
 
 
       // words are "written" in one after another
-      var writeEls = [].slice.call(document.querySelectorAll('.phero .hero__title, .phero .hero__sub, .article .lead, .article h2, .article p, .step h3, .step p, .scatter__head h2, .scatter__head p'));
+      var writeEls = [].slice.call(document.querySelectorAll('.phero .hero__title, .phero .hero__sub, .outcome .article h2, .outcome .article p, .step h3, .step p, .scatter__head h2, .scatter__head p'));
       var canWrite = 'IntersectionObserver' in window && !reduce;
       if (canWrite) {
         writeEls.forEach(function (el) {
