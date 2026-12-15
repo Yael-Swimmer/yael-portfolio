@@ -54,21 +54,10 @@
 
     /* main visual: Best, thrown onto the table */
     .pg-calli .visual { position: relative; max-width: 440px; margin: clamp(40px, 6vw, 72px) auto 0; padding: 0 0 3rem; }
-    .toss__photo { margin: 0; position: relative; transform: rotate(-3deg); }
+    .toss__photo { margin: 0; position: relative; }
     .toss__frame { display: block; background: #fff; padding: 10px; border-radius: 3px; box-shadow: 0 34px 60px -30px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.16); }
     .toss__frame img { display: block; width: 100%; height: auto; }
     .pg-calli .visual figcaption { margin-top: 1.2rem; font-family: var(--script); font-size: 1.25rem; line-height: 1.4; font-style: italic; color: var(--muted); text-align: center; }
-    .toss.pre .toss__photo { opacity: 0; }
-    .toss.in .toss__photo { animation: toss 1.25s cubic-bezier(.3, .9, .3, 1) both; }
-    @keyframes toss {
-      0%   { opacity: 0; transform: translate(70px, -260px) rotate(21deg) scale(1.3); }
-      14%  { opacity: 1; }
-      52%  { transform: translate(0, 0) rotate(-7deg) scale(.97); }
-      70%  { transform: translate(-6px, -10px) rotate(0deg) scale(1.012); }
-      86%  { transform: translate(0, 2px) rotate(-3.6deg) scale(.998); }
-      100% { transform: none; opacity: 1; } }
-    .toss.in .toss__frame { animation: toss-shadow 1.25s ease-out both; }
-    @keyframes toss-shadow { 0% { box-shadow: 0 110px 120px -40px rgba(22,17,14,.35), 0 3px 8px rgba(22,17,14,.1); } 52% { box-shadow: 0 14px 24px -14px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.2); } 100% { box-shadow: 0 34px 60px -30px rgba(22,17,14,.6), 0 3px 8px rgba(22,17,14,.16); } }
 
     /* ink + coffee stains, kept to a few, always behind the content */
     .stain { position: absolute; z-index: -1; pointer-events: none; user-select: none; height: auto; mix-blend-mode: multiply; transform: rotate(var(--sr, 0deg)); opacity: var(--so, .9); transition: opacity .8s, transform .9s cubic-bezier(.2, 1.5, .4, 1); }
@@ -184,9 +173,9 @@
     </div>
   </header>
 
-  <section class="visual container toss pre" id="toss">
-    <img class="stain stain--ink pre" src="assets/projects/ink/splat-1.webp" alt="" aria-hidden="true" decoding="async">
-    <img class="stain stain--ink2 pre" src="assets/projects/ink/splat-3.webp" alt="" aria-hidden="true" decoding="async">
+  <section class="visual container toss" id="toss">
+    <img class="stain stain--ink" src="assets/projects/ink/splat-1.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="stain stain--ink2" src="assets/projects/ink/splat-3.webp" alt="" aria-hidden="true" decoding="async">
     <figure class="toss__photo">
       <span class="toss__frame"><img fetchpriority="high" decoding="async" src="assets/projects/kal-best.webp" alt="Rows of Hebrew letters painted in black ink on white sheets, with cups of ink on the table beside them" width="1012" height="1800"></span>
       <figcaption>A table full of ink, and rows of the same letters, again and again.</figcaption>
