@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://yael-swimmer.github.io/yael-portfolio/og-image.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
       --fuchsia: #E6007E;
@@ -171,6 +171,62 @@
     .about__photo.is-color .ph--color { clip-path: circle(100% at var(--cx, 50%) var(--cy, 50%)); }
     .about__photo .ph { transform: scale(var(--s, 1)); will-change: transform; }
     @media (prefers-reduced-motion: reduce) { .about__photo .ph--color { transition: none; } }
+
+    /* AI prompt on the profile photo: "turn me into a pixel-art game designer" */
+    @property --ai-spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @keyframes aiSpin { to { --ai-spin: 360deg; } }
+    @keyframes aiBlink { 50% { opacity: 0; } }
+    @keyframes aiPulse { 0% { box-shadow: 0 0 0 0 rgba(42,10,30,.45); } 100% { box-shadow: 0 0 0 12px rgba(42,10,30,0); } }
+    @keyframes aiGlint { 0%, 70% { opacity: 0; } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+    .ai-wrap { position: relative; width: min(100%, 300px); }
+    .about__photo .ph--morph { opacity: 0; image-rendering: pixelated; image-rendering: crisp-edges; }
+    .about__photo .ph--pixel { opacity: 0; filter: blur(14px) saturate(1.4); transition: opacity .7s ease, filter .9s ease; }
+    .about__photo.is-morph .ph--morph { opacity: 1; }
+    .about__photo.is-pixel .ph--pixel { opacity: 1; filter: none; }
+    .about__photo.is-pixel .ph--bw, .about__photo.is-pixel .ph--color { opacity: 0; }
+    .about__photo .ai-gwrap { position: absolute; inset: 0; pointer-events: none; }
+    .ai-glint { position: absolute; left: 44%; top: 38%; width: 15%; aspect-ratio: 1; opacity: 0; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; }
+    .about__photo.is-glasses .ai-glint { animation: aiGlint 1.6s .2s ease-out both; }
+    .ai-shimmer { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; transition: opacity .4s; background: conic-gradient(from var(--ai-spin), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #ffec27, #bc82f3); }
+    .about__photo.is-making .ai-shimmer { opacity: .95; animation: aiSpin 1.6s linear infinite; }
+    @keyframes aiRibA { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.12); } 100% { transform: rotate(360deg) scale(1); } }
+    @keyframes aiRibB { 0% { transform: rotate(60deg) scale(1.1); } 50% { transform: rotate(-120deg) scale(.9); } 100% { transform: rotate(-300deg) scale(1.1); } }
+    @keyframes aiRibC { 0% { transform: translate(-8%, 4%) rotate(20deg); } 50% { transform: translate(10%, -6%) rotate(200deg); } 100% { transform: translate(-8%, 4%) rotate(380deg); } }
+    @keyframes aiLabel { 0%, 100% { opacity: 0; transform: translateX(8px); } 12%, 80% { opacity: 1; transform: none; } }
+    .ai-orb { position: absolute; right: -8px; bottom: 6px; z-index: 3; width: 58px; height: 58px; border: 0; padding: 0; border-radius: 50%; overflow: hidden; cursor: pointer; background: radial-gradient(circle at 50% 42%, #1c1f45 0, #090a18 62%, #010104 100%); box-shadow: 0 0 0 2px rgba(255,255,255,.55), 0 12px 26px -8px rgba(42,10,30,.8), 0 0 22px rgba(188,130,243,.55); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); isolation: isolate; }
+    .ai-orb__rib { position: absolute; left: -12%; right: -12%; top: 40%; height: 20%; border-radius: 50%; filter: blur(1.6px); mix-blend-mode: screen; will-change: transform; }
+    .ai-orb__rib--a { background: linear-gradient(90deg, transparent 0%, #ff2d8e 35%, #ff7bc0 50%, #ff2d8e 65%, transparent 100%); animation: aiRibA 3.4s linear infinite; }
+    .ai-orb__rib--b { background: linear-gradient(90deg, transparent 0%, #1fb5ff 35%, #7fe0ff 50%, #3d6bff 65%, transparent 100%); animation: aiRibB 4.6s linear infinite; }
+    .ai-orb__rib--c { top: 36%; height: 28%; background: linear-gradient(90deg, transparent 10%, rgba(60,240,176,.85) 50%, transparent 90%); filter: blur(3px); animation: aiRibC 5.8s linear infinite; }
+    .ai-orb__gloss { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 22%, rgba(255,255,255,.28), transparent 38%); z-index: 1; pointer-events: none; }
+    .ai-orb:hover { transform: scale(1.1) rotate(-8deg); }
+    .ai-orb:hover .ai-orb__rib--a { animation-duration: 1.4s; } .ai-orb:hover .ai-orb__rib--b { animation-duration: 1.9s; }
+    .ai-wrap.is-ready .ai-orb { animation: aiPulse 1.8s ease-out infinite; }
+    .ai-label { position: absolute; right: 56px; bottom: 20px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.94); color: #2A0A1E; font: 500 13px/1 var(--sans); white-space: nowrap; box-shadow: 0 8px 18px -8px rgba(42,10,30,.6); pointer-events: none; opacity: 0; animation: aiLabel 5s 1.2s 2 both; }
+    .ai-bar { position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; width: min(100%, 340px); margin-top: 24px; padding: 9px 9px 9px 14px; min-height: 54px; border: 0; border-radius: 28px; background: rgba(255,255,255,.95); color: #2A0A1E; font: inherit; font-size: 14.5px; line-height: 1.35; text-align: left; cursor: pointer; box-shadow: 0 16px 32px -14px rgba(42,10,30,.6); transition: transform .3s cubic-bezier(.3, 1.5, .5, 1); }
+    .ai-bar::after { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: conic-gradient(from var(--ai-spin), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #ffec27, #bc82f3); filter: blur(12px); opacity: .6; animation: aiSpin 9s linear infinite; pointer-events: none; }
+    .ai-bar::before { content: ""; position: absolute; inset: -2.5px; border-radius: inherit; padding: 2.5px; background: conic-gradient(from var(--ai-spin), #bc82f3, #f5b9ea, #8d9fff, #ff6778, #ffba71, #ffec27, #bc82f3); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: aiSpin 9s linear infinite; pointer-events: none; }
+    .ai-bar:hover { transform: translateY(-2px); }
+    .ai-bar.is-busy { cursor: progress; pointer-events: none; }
+    .ai-bar.is-busy::before, .ai-bar.is-busy::after { animation-duration: 1.4s; }
+    .ai-bar.is-done { display: none; }
+    .ai-spark { flex: none; width: 20px; height: 20px; }
+    .ai-field { flex: 1; min-width: 0; }
+    .ai-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -0.18em; background: #E6007E; animation: aiBlink 1s steps(1) infinite; }
+    .ai-text:not(:empty) ~ .ai-ph { display: none; }
+    .ai-ph { color: rgba(42,10,30,.5); }
+    .ai-send { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(42,10,30,.14); color: #fff; transition: background .2s, transform .2s; }
+    .ai-send svg { width: 17px; height: 17px; }
+    .ai-bar.has-text .ai-send { background: #E6007E; }
+    .ai-wrap.is-ready ~ .ai-bar .ai-send { animation: aiPulse 1.8s ease-out infinite; }
+    .ai-reply { margin-top: 20px; display: grid; gap: 12px; justify-items: start; }
+    .ai-reply[hidden] { display: none; }
+    .ai-status { font: 400 10px/1.7 'Press Start 2P', ui-monospace, monospace; letter-spacing: .02em; color: #fff; }
+    .ai-status::after { content: "_"; animation: aiBlink 1s steps(1) infinite; }
+    .ai-back { border: 0; background: none; color: #fff; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; opacity: .9; }
+    .ai-back[hidden] { display: none; }
+    @media (max-width: 800px) { .ai-wrap { width: min(70%, 230px); } .ai-wrap .about__photo { width: 100%; } .ai-orb { width: 48px; height: 48px; right: -10px; } .ai-orb svg { width: 20px; height: 20px; } .ai-bar { width: min(100%, 340px); } }
+    @media (prefers-reduced-motion: reduce) { .ai-bar::before, .ai-bar::after, .ai-orb__rib, .ai-label, .ai-caret, .ai-status::after, .ai-wrap.is-ready .ai-orb, .ai-wrap.is-ready ~ .ai-bar .ai-send { animation: none; } }
     .about__quick { margin-top: 24px; display: grid; gap: 14px; }
     .about__quick small { display: block; font-size: 13px; opacity: .75; }
     .about__quick a, .about__quick span.v { font-size: 20px; letter-spacing: -0.02em; }
@@ -683,7 +739,17 @@ try {
 
         <div class="about__grid">
           <div class="about__photo-col">
-            <div class="about__photo" id="aboutPhoto"><img class="ph ph--bw" src="assets/images/yael-bw.webp?v=2" alt="Yael Swimmer" decoding="async"><img class="ph ph--color" src="assets/images/yael-color.webp?v=2" alt="" aria-hidden="true" decoding="async"></div>
+            <div class="ai-wrap" id="aiWrap">
+              <div class="about__photo" id="aboutPhoto"><img class="ph ph--bw" src="assets/images/yael-bw.webp?v=2" alt="Yael Swimmer" decoding="async"><img class="ph ph--color" src="assets/images/yael-color.webp?v=2" alt="" aria-hidden="true" decoding="async"><canvas class="ph ph--morph" id="aiCanvas" width="300" height="300" aria-hidden="true"></canvas><img class="ph ph--pixel" src="assets/images/yael-ai.webp?v=1" alt="Yael as a pixel-art video game designer, with pixel sunglasses" width="800" height="800" decoding="async" loading="lazy"><div class="ph ai-gwrap" aria-hidden="true"><span class="ai-glint"></span></div><span class="ai-shimmer" aria-hidden="true"></span></div>
+              <span class="ai-label" aria-hidden="true">Ask AI</span>
+              <button class="ai-orb" id="aiOrb" type="button" aria-label="AI: turn Yael into a pixel-art game designer"><span class="ai-orb__rib ai-orb__rib--a"></span><span class="ai-orb__rib ai-orb__rib--b"></span><span class="ai-orb__rib ai-orb__rib--c"></span><span class="ai-orb__gloss"></span></button>
+            </div>
+            <button class="ai-bar" id="aiBar" type="button" aria-label="AI prompt: Turn me into Yael, the pixel-art video game designer. Click to send.">
+              <svg class="ai-spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bc82f3"/><stop offset=".5" stop-color="#ff6778"/><stop offset="1" stop-color="#ffba71"/></linearGradient></defs><path d="M12 2.5c.9 5.2 4.3 8.6 9.5 9.5-5.2.9-8.6 4.3-9.5 9.5-.9-5.2-4.3-8.6-9.5-9.5 5.2-.9 8.6-4.3 9.5-9.5z" fill="url(#aiGrad)"/></svg>
+              <span class="ai-field"><span class="ai-text" id="aiText"></span><span class="ai-caret" aria-hidden="true"></span><span class="ai-ph">Ask AI anything…</span></span>
+              <span class="ai-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </button>
+            <div class="ai-reply" id="aiReply" aria-live="polite" hidden><span class="ai-status" id="aiStatus"></span><button class="ai-back" id="aiBack" type="button" hidden>Back to real me</button></div>
             <div class="about__quick reveal">
               <div><small>Email</small><a href="mailto:yaelyaels@gmail.com">yaelyaels@gmail.com</a></div>
               <div><small>Phone</small><a href="tel:+972525557663">052-555-7663</a></div>
@@ -1066,6 +1132,77 @@ try {
           var seen = false, io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !seen) { seen = true; setTimeout(function () { on(null); }, 500); tOff = setTimeout(function () { off(null); }, 4200); io.disconnect(); } }, { threshold: 0.7 });
           io.observe(photo);
         }
+      })();
+
+      /* AI prompt on the photo (a scripted effect, no real AI call): types the prompt, and on click turns the photo into pixel-art Yael, then lowers the sunglasses */
+      (function () {
+        var wrap = document.getElementById('aiWrap'), bar = document.getElementById('aiBar'), orb = document.getElementById('aiOrb'),
+            textEl = document.getElementById('aiText'), reply = document.getElementById('aiReply'), statusEl = document.getElementById('aiStatus'),
+            back = document.getElementById('aiBack'), cv = document.getElementById('aiCanvas');
+        if (!photo || !wrap || !bar || !cv) return;
+        var PROMPT = 'Turn me into Yael, the pixel-art video game designer', STEPS = ['Thinking', 'Painting pixels', 'Equipping a game controller', 'Rendering in 8-bit'];
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finalImg = photo.querySelector('.ph--pixel'); if (finalImg) finalImg.loading = 'eager';
+        var colorImg = photo.querySelector('.ph--color'), state = 'idle', typeTimer = 0, stepTimer = 0, timers = [];
+        function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+        function setText(t) { textEl.textContent = t; bar.classList.toggle('has-text', !!t); }
+        function startTyping() {
+          if (state !== 'idle' || textEl.textContent) return;
+          if (still) { setText(PROMPT); wrap.classList.add('is-ready'); return; }
+          state = 'typing'; var i = 0;
+          typeTimer = setInterval(function () {
+            i++; setText(PROMPT.slice(0, i));
+            if (i >= PROMPT.length) { clearInterval(typeTimer); state = 'idle'; wrap.classList.add('is-ready'); }
+          }, 42);
+        }
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); later(startTyping, 700); } }, { threshold: .6 });
+          io.observe(bar);
+        } else startTyping();
+        function draw(n) {                                      /* paint the colour photo at n×n pixels, scaled up with hard edges */
+          var w = cv.width, h = cv.height, ctx = cv.getContext('2d'), tmp = draw.t || (draw.t = document.createElement('canvas'));
+          tmp.width = tmp.height = n; var tc = tmp.getContext('2d'); tc.imageSmoothingEnabled = true; tc.drawImage(colorImg, 0, 0, n, n);
+          ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, w, h); ctx.drawImage(tmp, 0, 0, w, h);
+        }
+        function sizeCanvas() { var d = Math.min(window.devicePixelRatio || 1, 2), r = photo.getBoundingClientRect(); cv.width = cv.height = Math.max(200, Math.round(r.width * d)); }
+        function pixelate(list, gap, done) {
+          if (still || !colorImg || !colorImg.complete) { done(); return; }
+          sizeCanvas(); photo.classList.add('is-morph'); var k = 0;
+          (function next() { if (k >= list.length) { done(); return; } draw(list[k++]); later(next, gap); })();
+        }
+        function run() {
+          if (state === 'busy' || state === 'done') return;
+          clearInterval(typeTimer); setText(PROMPT); state = 'busy';
+          wrap.classList.remove('is-ready'); bar.classList.add('is-busy'); photo.classList.add('is-making');
+          reply.hidden = false; back.hidden = true;
+          var n = 0; statusEl.textContent = STEPS[0] + '…';
+          stepTimer = setInterval(function () { n = (n + 1) % STEPS.length; statusEl.textContent = STEPS[n] + '…'; }, 650);
+          later(function () {
+            pixelate([320, 200, 140, 96, 64, 44, 32], 210, function () {
+              later(function () {
+                clearInterval(stepTimer); photo.classList.add('is-pixel'); photo.classList.remove('is-making');
+                later(function () { photo.classList.remove('is-morph'); }, 700);
+                later(function () { photo.classList.add('is-glasses'); }, 650);
+                later(function () { statusEl.textContent = 'LEVEL 99 UNLOCKED: GAME DESIGNER'; back.hidden = false; state = 'done'; bar.classList.remove('is-busy'); bar.classList.add('is-done'); }, 1500);
+              }, 120);
+            });
+          }, still ? 0 : 900);
+        }
+        function revert() {
+          if (state !== 'done') return;
+          timers.forEach(clearTimeout); timers = []; state = 'busy';
+          photo.classList.remove('is-glasses'); back.hidden = true; statusEl.textContent = 'Back to real life';
+          pixelate([64, 100, 160, 260], 140, function () {
+            later(function () {
+              photo.classList.remove('is-pixel'); photo.classList.remove('is-morph');
+              reply.hidden = true; bar.classList.remove('is-done'); state = 'idle'; wrap.classList.add('is-ready');
+            }, 160);
+          });
+          if (still) { photo.classList.remove('is-pixel'); }
+        }
+        bar.addEventListener('click', run);
+        orb.addEventListener('click', function () { state === 'done' ? revert() : run(); });
+        back.addEventListener('click', revert);
       })();
       var illuSec = document.getElementById('illustrations');
       var illuTrack = document.getElementById('illuTrack');
