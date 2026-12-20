@@ -162,7 +162,10 @@
     .about { background: var(--fuchsia); color: #fff; border-radius: 40px 40px 0 0; }
     .about .label { color: var(--blush); }
     .about__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 80px); align-items: start; }
-    .about__photo-col { position: sticky; top: 90px; }
+    .about__photo-col { position: sticky; top: 90px; min-width: 0; max-width: 100%; }
+    .about__body { min-width: 0; max-width: 100%; }
+    .about__body p { overflow-wrap: break-word; }
+    .about { overflow-x: clip; }
     .about__photo { width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--fuchsia-deep); will-change: transform; -webkit-clip-path: circle(50% at 50% 50%); clip-path: circle(50% at 50% 50%); }
     .about__photo { position: relative; cursor: pointer; }
     .about__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -369,7 +372,7 @@
 
     @media (max-width: 860px) {
       .edu { grid-template-columns: 1fr; }
-      .about__grid { grid-template-columns: 1fr; }
+      .about__grid { grid-template-columns: minmax(0, 1fr); }
       .about__photo-col { position: static; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .exp__row { grid-template-columns: 1fr; gap: 8px; }
@@ -492,14 +495,14 @@ try {
   <div class="intro" id="intro" aria-hidden="true">
     <svg class="intro__face" id="introFace" viewBox="0 0 120 120">
       <g id="fAll">
-        <g id="fMorph" opacity="0" filter="url(#spW)"><path id="fShape" fill="#fff" d="M60 4C64 28 100 52 100 78C100 100 82 114 60 114C38 114 20 100 20 78C20 52 56 28 60 4Z"/></g>
-        <g id="fDripsW" filter="url(#spW)"><path class="dr" d="M36 106V132" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none" opacity="0" data-y0="106" data-len="26" data-t0="2950" data-dur="1250"/><circle class="db" cx="36" cy="106" r="3.4" fill="#fff" opacity="0"/><path class="dr" d="M66 112V148" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="5.4" stroke-linecap="round" fill="none" opacity="0" data-y0="112" data-len="36" data-t0="3050" data-dur="1500"/><circle class="db" cx="66" cy="112" r="4" fill="#fff" opacity="0"/><path class="dr" d="M90 103V122" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0" data-y0="103" data-len="19" data-t0="3180" data-dur="1000"/><circle class="db" cx="90" cy="103" r="2.8" fill="#fff" opacity="0"/></g>
-        <g id="fFeat" filter="url(#spD)">
+        <g id="fMorph" opacity="0"><path id="fShape" fill="#fff" d="M60 4C64 28 100 52 100 78C100 100 82 114 60 114C38 114 20 100 20 78C20 52 56 28 60 4Z"/></g>
+        <g id="fDripsW"><path class="dr" d="M36 106V132" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="4.4" stroke-linecap="round" fill="none" opacity="0" data-y0="106" data-len="26" data-t0="2650" data-dur="950"/><circle class="db" cx="36" cy="106" r="3.4" fill="#fff" opacity="0"/><path class="dr" d="M66 112V148" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="5.4" stroke-linecap="round" fill="none" opacity="0" data-y0="112" data-len="36" data-t0="2720" data-dur="1050"/><circle class="db" cx="66" cy="112" r="4" fill="#fff" opacity="0"/><path class="dr" d="M90 103V122" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0" data-y0="103" data-len="19" data-t0="2790" data-dur="850"/><circle class="db" cx="90" cy="103" r="2.8" fill="#fff" opacity="0"/></g>
+        <g id="fFeat">
           <circle id="fEyeL" cx="42" cy="48.6" r="7.5" fill="#2A0A1E" opacity="0"/>
           <circle id="fEyeR" cx="78" cy="48.6" r="7.5" fill="#2A0A1E" opacity="0"/>
           <path id="fWink" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0" d="M69 50.4 Q78.9 39 88.8 50.4" fill="none" stroke="#2A0A1E" stroke-width="7.8" stroke-linecap="round"/>
           <path id="fSmile" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0" d="M34.5 69.6 Q60 96.6 85.5 69.6" fill="none" stroke="#2A0A1E" stroke-width="7.8" stroke-linecap="round"/>
-          <path class="dr" d="M34.5 72V89" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#2A0A1E" stroke-width="2.7" stroke-linecap="round" fill="none" opacity="0" data-y0="72" data-len="17" data-t0="3400" data-dur="950"/><circle class="db" cx="34.5" cy="72" r="2.1" fill="#2A0A1E" opacity="0"/>
+          <path class="dr" d="M34.5 72V89" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#2A0A1E" stroke-width="2.7" stroke-linecap="round" fill="none" opacity="0" data-y0="72" data-len="17" data-t0="2850" data-dur="800"/><circle class="db" cx="34.5" cy="72" r="2.1" fill="#2A0A1E" opacity="0"/>
         </g>
         <g id="fHeart" opacity="0"><path transform="translate(88 14) scale(1.5)" fill="#fff" d="M12 21s-7.5-4.6-9.6-9.1C.8 8.6 2.7 5 6.2 5c2 0 3.5 1 4.3 2.3C11.3 6 12.8 5 14.8 5c3.5 0 5.4 3.6 3.8 6.9C19.5 16.4 12 21 12 21z"/></g>
       </g>
@@ -1413,7 +1416,7 @@ try {
         var DROP = [60,4, 64,28,100,52,100,78, 100,100,82,114,60,114, 38,114,20,100,20,78, 20,52,56,28,60,4];
         var HEART = [60,40, 64,12,114,14,112,54, 110,80,76,98,60,108, 42,100,6,80,8,50, 10,14,54,10,60,40];
         var CIRCLE = [60,6, 89.8,6,114,30.2,114,60, 114,89.8,89.8,114,60,114, 30.2,114,6,89.8,6,60, 6,30.2,30.2,6,60,6];
-        var TF0 = 120, TI = 620, TB1 = 1300, TB2 = 1480, TANT = 1700, TM0 = 1740, TM1 = 2260, TEYE = 2150, TSM = 2200, TWK = 2650, TWD = 2650, TEXIT = 4800;
+        var SPEED = 1.8, TF0 = 120, TI = 620, TB1 = 1300, TB2 = 1480, TANT = 1700, TM0 = 1740, TM1 = 2260, TEYE = 2150, TSM = 2200, TWK = 2650, TWD = 2650, TEXIT = 3800;
         var outC = function (t) { return 1 - Math.pow(1 - t, 3); };
         var outE = function (t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
         var inOutC = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -1429,7 +1432,7 @@ try {
         };
         var about = function (cx, cy, sx, sy, extra) { return (extra || '') + 'translate(' + cx + ' ' + cy + ') scale(' + sx.toFixed(3) + ' ' + sy.toFixed(3) + ') translate(' + -cx + ' ' + -cy + ')'; };
         var drips = [].map.call(splash.querySelectorAll('.dr'), function (el) { return { el: el, bd: el.nextElementSibling, y0: +el.getAttribute('data-y0'), len: +el.getAttribute('data-len'), t0: +el.getAttribute('data-t0'), dur: +el.getAttribute('data-dur') }; });
-        var startY = -300;
+        var fx1 = false, fx2 = false, startY = -300;
         var dropY = function () { var r = face.getBoundingClientRect(), k = r.width / 120; return -((r.top + r.height / 2 + 90) / k); };
         function render(t) {
           if (t < TF0) return;
@@ -1456,6 +1459,8 @@ try {
             rot = -6 * pm; grow *= 1 + .05 * pm;
             if (t > TM1) { var ts = (t - TM1) / 1000, jig = Math.exp(-6 * ts) * Math.sin(22 * ts) * .09; sx *= 1 + jig; sy *= 1 - jig; }
           }
+          if (!fx1 && t >= TM1) { fx1 = true; gM.setAttribute('filter', 'url(#spW)'); $i('fDripsW').setAttribute('filter', 'url(#spW)'); }
+          if (!fx2 && t >= TEYE) { fx2 = true; $i('fFeat').setAttribute('filter', 'url(#spD)'); }
           shape.setAttribute('d', d);
           y += (1 - sy) * 46;
           gM.setAttribute('opacity', 1);
@@ -1488,7 +1493,7 @@ try {
         var last = null, T = 0;
         function tick(now) {
           if (splashDone) return;
-          if (last === null) startY = dropY(); else T += Math.min(now - last, 34);
+          if (last === null) startY = dropY(); else T += Math.min(now - last, 34) * SPEED;
           last = now; render(T);
           if (T >= TEXIT) endSplash(); else requestAnimationFrame(tick);
         }
