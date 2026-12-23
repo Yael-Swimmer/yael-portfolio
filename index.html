@@ -472,12 +472,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .stats{grid-template-columns:repeat(2,auto);gap:20px 36px}
   .hero-photo{width:100%;max-width:420px;justify-self:center}
 }
+/* nav on tablet/phone: logo + theme toggle + CTA share the first row,
+   and all five section links sit together on one line beneath them
+   (Experience used to drop to a third row on phones) */
+@media (max-width:900px){
+  .nav-in{gap:6px 10px;padding-top:8px;padding-bottom:8px}
+  .logo{order:1;margin-right:auto}
+  .theme-toggle{order:2}
+  .nav-in>.btn{order:3}
+  .nav-links{order:4;flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:2px}
+  .nav-links a{white-space:nowrap}
+}
 @media (max-width:560px){
   .grid{grid-template-columns:1fr}
   .about-stats{grid-template-columns:repeat(2,1fr)}
   section{padding-top:60px}
   .case-body{padding:28px 24px}
-  .nav-links a{padding:10px 8px;font-size:.88rem}
+  .logo{font-size:.98rem}
+  .theme-toggle{min-height:40px;padding:8px 10px}
+  .nav-in>.btn{min-height:40px;padding:8px 12px;font-size:.85rem;white-space:nowrap}
+  .nav-links a{padding:10px 3px;font-size:clamp(.68rem,3.45vw,.86rem)}
 }
 
 /* --- restored live animations from Yael's original site (rhino / granny / rehavia / Focus spread) --- */
